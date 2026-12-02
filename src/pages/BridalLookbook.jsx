@@ -2,50 +2,50 @@
 import { useState } from 'react'
 import './BridalLookbook.css'
 
+import bridalHero from '../assets/bridal-hero.webp'
+import bridal1 from '../assets/bridal 1.webp'
+import bridal2 from '../assets/bridal 2.webp'
+import bridal3 from '../assets/bridal 3.webp'
+import bride1 from '../assets/bride 1.webp'
+import bride2 from '../assets/bride 2.webp'
+import bride3 from '../assets/bride 3.webp'
+
 const WHATSAPP_NUMBER = '2348133695329'
 
-const bridalBouquets = [
+const bouquets = [
   {
-    name: 'Classic Ivory',
-    image: '/images/Bridal/classic-ivory.webp',
+    name: 'The Blush Collection',
+    description: 'Soft pinks, delicate whites and romantic details.',
+    image: bridal1,
   },
   {
-    name: 'Romantic Red',
-    image: '/images/Bridal/romantic-red.webp',
+    name: 'The Classic Romance',
+    description: 'A beautiful blend of red roses and soft florals.',
+    image: bridal2,
   },
   {
-    name: 'Blush Romance',
-    image: '/images/Bridal/blush-romance.webp',
-  },
-  {
-    name: 'Calla Lily Elegance',
-    image: '/images/Bridal/calla-lily.webp',
-  },
-]
-
-const weddingFlorals = [
-  {
-    name: 'Ceremony Florals',
-    image: '/images/Bridal/ceremony-florals.webp',
-  },
-  {
-    name: 'Reception Styling',
-    image: '/images/Bridal/reception-styling.webp',
-  },
-  {
-    name: 'Bridal Party Florals',
-    image: '/images/Bridal/bridal-party.webp',
-  },
-  {
-    name: 'Wedding Essentials',
-    image: '/images/Bridal/wedding-essentials.webp',
+    name: 'The Pink Garden',
+    description: 'An expressive arrangement in beautiful shades of pink.',
+    image: bridal3,
   },
 ]
 
-const inspirationImages = [
-  '/images/Bridal/inspiration-01.webp',
-  '/images/Bridal/inspiration-02.webp',
-  '/images/Bridal/inspiration-03.webp',
+const brides = [
+  {
+    name: 'A Moment in Bloom',
+    image: bride1,
+    position: 'center 35%',
+  },
+  {
+    name: 'The Romance of Pink',
+    image: bride2,
+    position: 'center 30%',
+  },
+  {
+    name: 'A Colourful Beginning',
+    image: bride3,
+    position: 'center 35%',
+  },
 ]
 
 function BridalLookbook() {
@@ -60,21 +60,16 @@ function BridalLookbook() {
   return (
     <main className="bridal-lookbook-page">
 
-      {/* HERO SECTION */}
+      {/* HERO */}
       <section className="bridal-hero">
         <div className="bridal-hero-content">
-          <p className="bridal-eyebrow">BRIDAL LOOKBOOK</p>
-
           <h1>
-            Wedding Florals
+            Flowers for
             <br />
-            by Alexandra's
+            the beginning
+            <br />
+            of <em>forever.</em>
           </h1>
-
-          <p className="bridal-hero-description">
-            A curated look at our bridal and wedding floral designs,
-            from timeless bouquets to breathtaking venue decor.
-          </p>
 
           <a
             href={whatsappLink}
@@ -82,112 +77,94 @@ function BridalLookbook() {
             rel="noopener noreferrer"
             className="bridal-primary-button"
           >
-            Enquire for Your Wedding →
+            Let's Talk About Your Wedding <span>↗</span>
           </a>
         </div>
 
         <div className="bridal-hero-image">
           <img
-            src="/images/Bridal/bridal-hero.webp"
-            alt="Bride holding a beautiful wedding bouquet"
+            src={bridalHero}
+            alt="Bride in an elegant lace wedding gown holding a white bridal bouquet"
           />
         </div>
       </section>
 
-      {/* BRIDAL BOUQUETS */}
-      <section className="bridal-section">
+      {/* BOUQUET COLLECTION */}
+      <section className="bridal-section bridal-bouquets">
         <div className="bridal-section-heading">
-          <p className="bridal-eyebrow">MADE FOR YOUR MOMENT</p>
-          <h2>Bridal Bouquets</h2>
-          <p>
-            Elegant, handcrafted bouquets for your walk down the aisle.
-          </p>
+          <h2>The Bridal Bouquet Collection</h2>
         </div>
 
         <div className="bridal-bouquet-grid">
-          {bridalBouquets.map((bouquet) => (
+          {bouquets.map((bouquet) => (
             <button
               type="button"
               className="bridal-bouquet-card"
               key={bouquet.name}
               onClick={() => setSelectedImage(bouquet)}
+              aria-label={`View ${bouquet.name}`}
             >
-              <img src={bouquet.image} alt={bouquet.name} />
-              <span>{bouquet.name}</span>
+              <div className="bridal-card-image">
+                <img src={bouquet.image} alt={bouquet.name} />
+              </div>
+
+              <div className="bridal-card-caption">
+                <h3>{bouquet.name}</h3>
+                <p>{bouquet.description}</p>
+              </div>
             </button>
           ))}
         </div>
       </section>
 
-      {/* WEDDING FLORALS */}
-      <section className="bridal-section bridal-wedding-section">
+      {/* BRIDES OF ALEXANDRA */}
+      <section className="bridal-brides-section">
         <div className="bridal-section-heading">
-          <p className="bridal-eyebrow">BEYOND THE BOUQUET</p>
-          <h2>Wedding Florals</h2>
-          <p>
-            More than bouquets. We design complete floral experiences
-            for your big day.
-          </p>
+          <p className="bridal-eyebrow">THE PEOPLE BEHIND THE MOMENTS</p>
+          <h2>Brides of Alexandra</h2>
         </div>
 
-        <div className="bridal-wedding-grid">
-          {weddingFlorals.map((item) => (
+        <div className="bridal-brides-grid">
+          {brides.map((bride, index) => (
             <button
               type="button"
-              className="bridal-wedding-card"
-              key={item.name}
-              onClick={() => setSelectedImage(item)}
+              className={`bridal-bride-card bridal-bride-card-${index + 1}`}
+              key={bride.name}
+              onClick={() => setSelectedImage(bride)}
+              aria-label={`View ${bride.name}`}
             >
-              <img src={item.image} alt={item.name} />
-              <span>{item.name}</span>
+              <div className="bridal-bride-image">
+                <img
+                  src={bride.image}
+                  alt="Bride holding a bouquet by Alexandra's Floral"
+                  style={{ objectPosition: bride.position }}
+                />
+              </div>
+
+              <span className="bridal-bride-caption">
+                {bride.name}
+              </span>
             </button>
           ))}
         </div>
       </section>
 
-      {/* BRIDAL INSPIRATION */}
-      <section className="bridal-section">
-        <div className="bridal-section-heading">
-          <p className="bridal-eyebrow">A LITTLE INSPIRATION</p>
-          <h2>Bridal Inspiration</h2>
-          <p>
-            Real weddings, signature designs and floral ideas to
-            inspire your own celebration.
-          </p>
-        </div>
-
-        <div className="bridal-inspiration-grid">
-          {inspirationImages.map((image, index) => (
-            <button
-              type="button"
-              className="bridal-inspiration-image"
-              key={image}
-              onClick={() =>
-                setSelectedImage({
-                  name: `Bridal inspiration ${index + 1}`,
-                  image,
-                })
-              }
-            >
-              <img
-                src={image}
-                alt={`Wedding floral inspiration ${index + 1}`}
-              />
-            </button>
-          ))}
-        </div>
-      </section>
-
-      {/* WEDDING ENQUIRY */}
+      {/* FINAL ENQUIRY */}
       <section className="bridal-enquiry">
-        <div>
-          <p className="bridal-eyebrow">LET'S CREATE SOMETHING BEAUTIFUL</p>
-          <h2>Planning a Wedding?</h2>
-          <p>
-            Let's bring your floral vision to life. Speak with our team
-            about your wedding date, theme and floral needs.
-          </p>
-        </div>
+        <p className="bridal-eyebrow">
+          YOUR DAY. YOUR FLOWERS. YOUR STORY.
+        </p>
+
+        <h2>
+          Let's make it
+          <br />
+          <em>beautiful.</em>
+        </h2>
+
+        <p>
+          Tell us about your wedding plans, your date and the flowers
+          you've been dreaming of. We'd love to hear from you.
+        </p>
 
         <a
           href={whatsappLink}
@@ -195,7 +172,7 @@ function BridalLookbook() {
           rel="noopener noreferrer"
           className="bridal-enquiry-button"
         >
-          Enquire on WhatsApp →
+          Enquire on WhatsApp <span>↗</span>
         </a>
       </section>
 
