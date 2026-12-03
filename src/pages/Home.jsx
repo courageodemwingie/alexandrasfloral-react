@@ -15,20 +15,15 @@ import '../styles/home-journal.css'
 
 import flyer1 from '../assets/flyer.webp'
 import flyer2 from '../assets/flyer 2.webp'
+import bridalImage from '../assets/bridal-bouquet-boutonnieres.webp'
+import balloonPurple from '../assets/balloon-arrangement-purple.webp'
+import balloonGold from '../assets/balloon-arrangement-gold.webp'
 
 import review1 from '../assets/customer review 1.webp'
 import review2 from '../assets/customer review 2.webp'
 import review3 from '../assets/customer review 3.webp'
 import review4 from '../assets/customer review 4.webp'
 import review5 from '../assets/customer review 5.webp'
-
-const categoryNames = {
-  bouquets: 'BOUQUETS',
-  'flower-arrangements': 'FLOWER ARRANGEMENTS',
-  gift: 'GIFTS',
-  plants: 'PLANTS',
-  wreaths: 'WREATHS',
-}
 
 function HomePromotion() {
   return (
@@ -52,6 +47,112 @@ function HomePromotion() {
             alt="Gift and floral inspiration from Alexandra's Floral"
             loading="lazy"
           />
+        </div>
+      </div>
+
+      <div className="home-gift-featured">
+        <div className="home-gift-heading">
+          <span>MAKE EVERY MOMENT SPECIAL</span>
+          <h2>Gifts worth celebrating.</h2>
+          <p>
+            Thoughtful surprises and beautiful details for
+            the people who make life special.
+          </p>
+        </div>
+
+        <div className="home-gift-grid">
+          <Link
+            to="/shop/gift"
+            className="home-gift-card"
+            aria-label="Explore balloon gifts in our Gifts collection"
+          >
+            <div className="home-gift-card-image">
+              <img
+                src={balloonPurple}
+                alt="Purple personalised balloon gift arrangement"
+                loading="lazy"
+              />
+            </div>
+
+            <div className="home-gift-card-content">
+              <h3>Balloon Surprises</h3>
+              <span>
+                Explore gifts <span aria-hidden="true">→</span>
+              </span>
+            </div>
+          </Link>
+
+          <Link
+            to="/shop/gift"
+            className="home-gift-card"
+            aria-label="Explore celebration gifts in our Gifts collection"
+          >
+            <div className="home-gift-card-image">
+              <img
+                src={balloonGold}
+                alt="Gold confetti balloon celebration gift arrangement"
+                loading="lazy"
+              />
+            </div>
+
+            <div className="home-gift-card-content">
+              <h3>Celebration Gifts</h3>
+              <span>
+                Explore gifts <span aria-hidden="true">→</span>
+              </span>
+            </div>
+          </Link>
+        </div>
+
+        <div className="home-gift-footer">
+          <Link to="/shop/gift">
+            Explore All Gifts <span aria-hidden="true">→</span>
+          </Link>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function BridalCollection() {
+  return (
+    <section
+      className="home-bridal"
+      aria-labelledby="home-bridal-heading"
+    >
+      <div className="home-bridal-inner">
+        <div className="home-bridal-image">
+          <span className="home-bridal-eyebrow">
+            FOR YOUR WALK DOWN THE AISLE
+          </span>
+
+          <img
+            src={bridalImage}
+            alt="Bridal bouquet and matching rose boutonnieres by Alexandra's Floral"
+            loading="lazy"
+          />
+        </div>
+
+        <div className="home-bridal-content">
+          <h2 id="home-bridal-heading">
+            The Bridal
+            <span>Collection</span>
+          </h2>
+
+          <p className="home-bridal-description">
+            Every detail deserves a little thought. From beautiful
+            bridal bouquets to carefully finished boutonnieres,
+            discover floral designs created to be part of your
+            special day.
+          </p>
+
+          <Link
+            to="/bridal-lookbook"
+            className="home-bridal-link"
+          >
+            Explore the Bridal Lookbook
+            <span aria-hidden="true">→</span>
+          </Link>
         </div>
       </div>
     </section>
@@ -280,41 +381,37 @@ function Home() {
       <section className="home-favourites" aria-label="Top picks">
         {isLoading ? (
           <p className="home-favourites-empty">
-            Loading our top picks...
+            Loading trending products...
           </p>
         ) : favouriteProducts.length > 0 ? (
           <div className="home-favourites-grid">
-            {favouriteProducts.map((product, index) => (
+            {favouriteProducts.map(product => (
               <div className="home-favourite-item" key={product.id}>
-                <p className="home-favourite-category">
-                  {String(index + 1).padStart(2, '0')} /{' '}
-                  {categoryNames[product.category_slug] ||
-                    product.category_name}
-                </p>
-
                 <ProductCard
-                  product={product}
-                  badgeLabel="TOP PICK"
-                />
+  product={product}
+  badgeLabel="TRENDING"
+/>
               </div>
             ))}
           </div>
         ) : (
           <p className="home-favourites-empty">
-            Our top picks will be here soon.
+            Trending picks will be here soon.
           </p>
         )}
       </section>
 
-      {/* Promotional images */}
+      {/* Bridal collection */}
+      <BridalCollection />
+
+      {/* Gift promotion and featured gifts */}
       <HomePromotion />
 
-        {/* Featured Journal stories */}
+      {/* Featured Journal stories */}
       <FeaturedJournal />
 
       {/* Customer reviews */}
       <CustomerLove />
-    
 
       {/* Floating WhatsApp contact */}
       <FloatingWhatsApp />

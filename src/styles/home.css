@@ -208,35 +208,36 @@
   }
 
   .home-favourites-grid {
-    display: flex;
-    gap: 16px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 12px;
     width: 100%;
     max-width: none;
     margin: 0;
-    padding: 0 20px 12px;
-    overflow-x: auto;
-    overflow-y: hidden;
-    scroll-snap-type: x mandatory;
-    scroll-padding-left: 20px;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-  }
-
-  .home-favourites-grid::-webkit-scrollbar {
-    display: none;
+    padding: 0 20px;
+    overflow: visible;
   }
 
   .home-favourite-item {
-    flex: 0 0 72vw;
-    width: 72vw;
-    min-width: 72vw;
-    scroll-snap-align: start;
+    width: 100%;
+    min-width: 0;
+    flex: none;
   }
 
   .home-favourites-grid .product-card {
     width: 100%;
     min-width: 0;
     flex: none;
+  }
+
+  .home-favourites-grid .product-card-image {
+    width: 100%;
+  }
+
+  .home-favourites-grid .product-card-image img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
   }
 
   .home-favourite-category {
@@ -329,16 +330,15 @@
   }
 
   .home-favourites-grid {
-    gap: 14px;
-    padding-right: 18px;
-    padding-left: 18px;
-    scroll-padding-left: 18px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 9px;
+    padding-right: 12px;
+    padding-left: 12px;
   }
 
   .home-favourite-item {
-    flex-basis: 76vw;
-    width: 76vw;
-    min-width: 76vw;
+    width: 100%;
+    min-width: 0;
   }
 
   .home-promotion-inner {
@@ -354,3 +354,336 @@
     width: 86%;
   }
 }
+
+
+/* ========================================
+   HOMEPAGE BRIDAL COLLECTION
+======================================== */
+
+.home-bridal {
+  width: 100%;
+  padding: 90px 5%;
+  background: #f8f3ef;
+}
+
+.home-bridal-inner {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 0.9fr;
+  align-items: center;
+  gap: 9%;
+}
+
+.home-bridal-image {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto;
+  overflow: hidden;
+  background: #eee4dc;
+}
+
+.home-bridal-image img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  object-position: center;
+}
+
+.home-bridal-eyebrow {
+  position: absolute;
+  z-index: 2;
+  top: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: calc(100% - 32px);
+  padding: 11px 16px;
+  border-radius: 30px;
+  background: rgba(248, 243, 239, 0.94);
+  color: #681d35;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-align: center;
+}
+
+.home-bridal-content {
+  max-width: 480px;
+  padding: 35px 0;
+}
+
+.home-bridal-content h2 {
+  margin: 0 0 25px;
+  color: #641c32;
+  font-family: 'Bodoni Moda', Georgia, serif;
+  font-size: clamp(42px, 5vw, 68px);
+  font-weight: 400;
+  line-height: 1.05;
+}
+
+.home-bridal-content h2 span {
+  display: block;
+  font-style: italic;
+}
+
+.home-bridal-description {
+  max-width: 420px;
+  margin: 0 0 32px;
+  color: #665c56;
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.home-bridal-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  min-height: 50px;
+  padding: 0 25px;
+  background: #681d35;
+  border: 1px solid #681d35;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.7px;
+  text-decoration: none;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+.home-bridal-link:hover {
+  background: transparent;
+  color: #681d35;
+}
+
+.home-bridal-link span {
+  font-size: 17px;
+  transition: transform 0.25s ease;
+}
+
+.home-bridal-link:hover span {
+  transform: translateX(4px);
+}
+
+/* Mobile layout */
+@media (max-width: 768px) {
+  .home-bridal {
+    padding: 45px 6% 55px;
+  }
+
+  .home-bridal-inner {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .home-bridal-image {
+    max-width: 100%;
+  }
+
+  .home-bridal-image img {
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+  }
+
+  .home-bridal-eyebrow {
+    top: 16px;
+    padding: 10px 14px;
+    font-size: 8px;
+    letter-spacing: 1.7px;
+  }
+
+  .home-bridal-content {
+    max-width: 100%;
+    padding: 0;
+    text-align: center;
+  }
+
+  .home-bridal-content h2 {
+    margin-bottom: 18px;
+    font-size: clamp(40px, 11vw, 54px);
+  }
+
+  .home-bridal-description {
+    max-width: 440px;
+    margin: 0 auto 25px;
+    font-size: 14px;
+    line-height: 1.8;
+  }
+
+  .home-bridal-link {
+    min-height: 48px;
+    padding: 0 20px;
+    font-size: 10px;
+  }
+}
+
+/* ========================================
+   HOMEPAGE FEATURED GIFT ARRANGEMENTS
+======================================== */
+
+.home-gift-featured {
+  width: 100%;
+  max-width: 1280px;
+  margin: 65px auto 0;
+  padding: 0 5%;
+}
+
+.home-gift-heading {
+  max-width: 580px;
+  margin: 0 auto 35px;
+  text-align: center;
+}
+
+.home-gift-heading > span {
+  display: block;
+  margin-bottom: 12px;
+  color: #8b6d5d;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 2.5px;
+}
+
+.home-gift-heading h2 {
+  margin: 0 0 12px;
+  color: #681d35;
+  font-family: 'Bodoni Moda', Georgia, serif;
+  font-size: clamp(32px, 4vw, 46px);
+  font-weight: 400;
+}
+
+.home-gift-heading p {
+  margin: 0;
+  color: #665c56;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.home-gift-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 25px;
+}
+
+.home-gift-card {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  min-width: 0;
+}
+
+.home-gift-card-image {
+  overflow: hidden;
+  background: #f1e8e3;
+}
+
+.home-gift-card-image img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.home-gift-card:hover .home-gift-card-image img {
+  transform: scale(1.035);
+}
+
+.home-gift-card-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 2px;
+  border-bottom: 1px solid #e7dcd5;
+}
+
+.home-gift-card-content h3 {
+  margin: 0;
+  color: #681d35;
+  font-family: 'Bodoni Moda', Georgia, serif;
+  font-size: clamp(18px, 2vw, 25px);
+  font-weight: 400;
+}
+
+.home-gift-card-content > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #795e54;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.home-gift-card-content > span span {
+  font-size: 16px;
+  transition: transform 0.25s ease;
+}
+
+.home-gift-card:hover .home-gift-card-content > span span {
+  transform: translateX(4px);
+}
+
+.home-gift-footer {
+  margin-top: 32px;
+  text-align: center;
+}
+
+.home-gift-footer a {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 7px;
+  border-bottom: 1px solid #681d35;
+  color: #681d35;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-decoration: none;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .home-gift-featured {
+    margin-top: 42px;
+    padding: 0 5%;
+  }
+
+  .home-gift-heading {
+    margin-bottom: 25px;
+  }
+
+  .home-gift-heading h2 {
+    font-size: 34px;
+  }
+
+  .home-gift-heading p {
+    font-size: 13px;
+  }
+
+  .home-gift-grid {
+    gap: 12px;
+  }
+
+  .home-gift-card-content {
+    display: block;
+    padding: 12px 2px;
+  }
+
+  .home-gift-card-content h3 {
+    margin-bottom: 7px;
+    font-size: 18px;
+  }
+
+  .home-gift-card-content > span {
+    font-size: 10px;
+  }
+
+  .home-gift-footer {
+    margin-top: 25px;
+  }
+}
+
