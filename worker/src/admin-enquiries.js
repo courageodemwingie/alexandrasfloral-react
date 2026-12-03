@@ -1,4 +1,3 @@
-
 import { ValidationError } from './order-validation.js';
 
 const UUID_PATTERN =
@@ -58,6 +57,26 @@ function toKobo(value) {
   const text = String(value);
   const [whole, fraction = ''] = text.split('.');
   return BigInt(whole) * 100n + BigInt(fraction.padEnd(2, '0'));
+}
+
+function parseNonNegativeMoney(value, fieldName = 'Payment amount') {
+  const text = String(value ?? '0');
+
+  if (!/^\d+(?:\.\d{1,2})?$/.test(text)) {
+    throw new ValidationError(`Invalid ${fieldName.toLowerCase()}.`);
+  }
+
+  const [whole, fraction = ''] = text.split('.');
+  const kobo = BigInt(whole) * 100n + BigInt(fraction.padEnd(2, '0'));
+
+  if (kobo > 999999999999n) {
+    throw new ValidationError(`${fieldName} is outside the allowed range.`);
+  }
+
+  return {
+    text: `${kobo / 100n}.${String(kobo % 100n).padStart(2, '0')}`,
+    kobo,
+  };
 }
 
 function generateOrderNumber() {
@@ -397,25 +416,30 @@ export async function convertAdminEnquiry(
     throw new ValidationError('Invalid order channel.');
   }
 
-  const payment = parseMoney(body.paymentAmount);
+  // Payment is optional at conversion because the final agreement and
+  // payment may happen separately on WhatsApp.
+  const payment = parseNonNegativeMoney(body.paymentAmount ?? '0');
   const paymentMethod = cleanText(
     body.paymentMethod,
     'Payment method',
-    40,
-    true
+    40
   );
-
   const paymentReference = cleanText(
     body.paymentReference,
     'Payment reference',
     150
   );
-
   const paymentNotes = cleanText(
     body.paymentNotes,
     'Payment notes',
     1000
   );
+
+  if (payment.kobo > 0n && !paymentMethod) {
+    throw new ValidationError(
+      'Payment method is required when recording an initial payment.'
+    );
+  }
 
   const paymentDate = body.paymentDate
     ? new Date(body.paymentDate)
@@ -464,9 +488,15 @@ export async function convertAdminEnquiry(
     }
 
     const paymentStatus =
-      payment.kobo === totalKobo
-        ? 'fully_paid'
-        : 'deposit_paid';
+      payment.kobo === 0n
+        ? 'unpaid'
+        : payment.kobo === totalKobo
+          ? 'fully_paid'
+          : 'deposit_paid';
+
+    const orderStatus = payment.kobo === 0n
+      ? 'awaiting_payment'
+      : 'processing';
 
     const orderNumber = generateOrderNumber();
 
@@ -484,6 +514,8 @@ export async function convertAdminEnquiry(
          delivery_address,
          delivery_notes,
          delivery_date,
+         subtotal_amount,
+         delivery_fee,
          total_amount,
          currency,
          payment_status,
@@ -492,17 +524,19 @@ export async function convertAdminEnquiry(
        )
        VALUES (
          $1, $2, $3, $4, $5, $6,
-         'processing', 'not_ready',
-         $7, $8, $9, $10, $11, $12, $13, NOW(), $14
+         $7, 'not_ready',
+         $8, $9, $10, $11, $12, 0, $13, $14, $15, NOW(), $16
        )
        RETURNING
          id,
          order_number,
          status,
          fulfilment_status,
-         payment_status,
+         subtotal_amount,
+         delivery_fee,
          total_amount,
          currency,
+         payment_status,
          created_at`,
       [
         orderNumber,
@@ -511,10 +545,12 @@ export async function convertAdminEnquiry(
         enquiry.whatsapp_number,
         enquiry.source,
         orderChannel,
+        orderStatus,
         enquiry.delivery_city,
         enquiry.delivery_address,
         enquiry.delivery_notes,
         enquiry.requested_delivery_date,
+        enquiry.estimated_total,
         enquiry.estimated_total,
         enquiry.currency,
         paymentStatus,
@@ -551,33 +587,45 @@ export async function convertAdminEnquiry(
       [order.id, enquiryId]
     );
 
-    const paymentInsert = await client.query(
-      `INSERT INTO order_payments (
-         order_id,
-         amount,
-         payment_method,
-         payment_reference,
-         payment_date,
-         notes,
-         recorded_by
-       )
-       VALUES ($1, $2, $3, $4, $5, $6, $7)
-       RETURNING
-         id,
-         amount,
-         payment_method,
-         payment_reference,
-         payment_date`,
-      [
-        order.id,
-        payment.text,
-        paymentMethod,
-        paymentReference,
-        paymentDate.toISOString(),
-        paymentNotes,
-        adminId,
-      ]
-    );
+    let initialPayment = null;
+
+    if (payment.kobo > 0n) {
+      const paymentInsert = await client.query(
+        `INSERT INTO order_payments (
+           order_id,
+           amount,
+           payment_method,
+           payment_reference,
+           payment_date,
+           notes,
+           recorded_by
+         )
+         VALUES ($1, $2, $3, $4, $5, $6, $7)
+         RETURNING
+           id,
+           amount,
+           payment_method,
+           payment_reference,
+           payment_date`,
+        [
+          order.id,
+          payment.text,
+          paymentMethod,
+          paymentReference,
+          paymentDate.toISOString(),
+          paymentNotes,
+          adminId,
+        ]
+      );
+
+      initialPayment = paymentInsert.rows[0];
+    }
+
+    const historyDescription = payment.kobo === 0n
+      ? `Order created from enquiry ${enquiry.enquiry_number}. No payment had been received at conversion.`
+      : `Order created from enquiry ${enquiry.enquiry_number} with an initial ${
+          paymentStatus === 'fully_paid' ? 'full payment' : 'deposit'
+        }.`;
 
     await client.query(
       `INSERT INTO order_history (
@@ -591,9 +639,7 @@ export async function convertAdminEnquiry(
       [
         order.id,
         paymentStatus,
-        `Order created from enquiry ${enquiry.enquiry_number} with an initial ${
-          paymentStatus === 'fully_paid' ? 'full payment' : 'deposit'
-        }.`,
+        historyDescription,
         adminId,
       ]
     );
@@ -615,7 +661,7 @@ export async function convertAdminEnquiry(
       message: 'Enquiry converted into an official order.',
       order: {
         ...order,
-        initialPayment: paymentInsert.rows[0],
+        initialPayment,
       },
     };
   } catch (error) {

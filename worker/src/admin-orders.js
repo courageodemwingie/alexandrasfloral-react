@@ -6,21 +6,10 @@ import {
 const UUID_PATTERN =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
-const SOURCES = new Set([
-  'website',
-  'whatsapp',
-  'instagram',
-  'x',
-  'in_store',
-]);
-
+const SOURCES = new Set(['website', 'whatsapp', 'instagram', 'x', 'in_store']);
 const CHANNELS = SOURCES;
 
-const FULFILMENT_STATUSES = new Set([
-  'not_ready',
-  'ready',
-  'delivered',
-]);
+const FULFILMENT_STATUSES = new Set(['not_ready', 'ready', 'delivered']);
 
 const ORDER_STATUSES = new Set([
   'new',
@@ -49,13 +38,8 @@ function cleanText(value, field, maxLength, required = false) {
 
   const result = value.trim();
 
-  if (required && !result) {
-    throw new ValidationError(`${field} is required.`);
-  }
-
-  if (result.length > maxLength) {
-    throw new ValidationError(`${field} is too long.`);
-  }
+  if (required && !result) throw new ValidationError(`${field} is required.`);
+  if (result.length > maxLength) throw new ValidationError(`${field} is too long.`);
 
   return result || null;
 }
@@ -63,10 +47,7 @@ function cleanText(value, field, maxLength, required = false) {
 function validatePhone(value) {
   const phone = cleanText(value, 'WhatsApp number', 30, true);
 
-  if (
-    !/^[+0-9\s()-]+$/.test(phone) ||
-    phone.replace(/\D/g, '').length < 7
-  ) {
+  if (!/^[+0-9\s()-]+$/.test(phone) || phone.replace(/\D/g, '').length < 7) {
     throw new ValidationError('Please provide a valid WhatsApp number.');
   }
 
@@ -74,23 +55,15 @@ function validatePhone(value) {
 }
 
 function validateDate(value, field = 'Date') {
-  if (value === undefined || value === null || value === '') {
-    return null;
-  }
+  if (value === undefined || value === null || value === '') return null;
 
-  if (
-    typeof value !== 'string' ||
-    !/^\d{4}-\d{2}-\d{2}$/.test(value)
-  ) {
+  if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) {
     throw new ValidationError(`Please provide a valid ${field.toLowerCase()}.`);
   }
 
   const date = new Date(`${value}T00:00:00.000Z`);
 
-  if (
-    Number.isNaN(date.getTime()) ||
-    date.toISOString().slice(0, 10) !== value
-  ) {
+  if (Number.isNaN(date.getTime()) || date.toISOString().slice(0, 10) !== value) {
     throw new ValidationError(`Please provide a valid ${field.toLowerCase()}.`);
   }
 
@@ -105,10 +78,7 @@ function parseMoney(value, field = 'Payment amount') {
   }
 
   const [whole, fraction = ''] = text.split('.');
-
-  const kobo =
-    BigInt(whole) * 100n +
-    BigInt(fraction.padEnd(2, '0'));
+  const kobo = BigInt(whole) * 100n + BigInt(fraction.padEnd(2, '0'));
 
   if (kobo <= 0n || kobo > 999999999999n) {
     throw new ValidationError(`${field} is outside the allowed range.`);
@@ -128,10 +98,7 @@ function parseNonNegativeMoney(value, field = 'Amount') {
   }
 
   const [whole, fraction = ''] = text.split('.');
-
-  const kobo =
-    BigInt(whole) * 100n +
-    BigInt(fraction.padEnd(2, '0'));
+  const kobo = BigInt(whole) * 100n + BigInt(fraction.padEnd(2, '0'));
 
   if (kobo > 999999999999n) {
     throw new ValidationError(`${field} is outside the allowed range.`);
@@ -145,7 +112,6 @@ function parseNonNegativeMoney(value, field = 'Amount') {
 
 function toKobo(value) {
   const [whole, fraction = ''] = String(value).split('.');
-
   return BigInt(whole) * 100n + BigInt(fraction.padEnd(2, '0'));
 }
 
@@ -225,35 +191,20 @@ export async function createAdminOrder(client, body, adminId) {
     throw new ValidationError('Invalid order details.');
   }
 
-  const customerName = cleanText(
-    body.customerName,
-    'Customer name',
-    150,
-    true
-  );
-
+  const customerName = cleanText(body.customerName, 'Customer name', 150, true);
   const whatsappNumber = validatePhone(body.whatsappNumber);
   const orderSource = cleanText(body.orderSource, 'Order source', 20, true);
   const orderChannel = cleanText(body.orderChannel, 'Order channel', 20, true);
 
-  if (!SOURCES.has(orderSource)) {
-    throw new ValidationError('Invalid order source.');
-  }
-
-  if (!CHANNELS.has(orderChannel)) {
-    throw new ValidationError('Invalid order channel.');
-  }
+  if (!SOURCES.has(orderSource)) throw new ValidationError('Invalid order source.');
+  if (!CHANNELS.has(orderChannel)) throw new ValidationError('Invalid order channel.');
 
   const deliveryCity = cleanText(body.deliveryCity, 'Delivery city', 100);
   const deliveryAddress = cleanText(body.deliveryAddress, 'Delivery address', 1000);
   const deliveryNotes = cleanText(body.deliveryNotes, 'Delivery notes', 1000);
   const deliveryDate = validateDate(body.deliveryDate, 'Delivery date');
 
-  const deliveryFee = parseNonNegativeMoney(
-    body.deliveryFee ?? '0',
-    'Delivery fee'
-  );
-
+  const deliveryFee = parseNonNegativeMoney(body.deliveryFee ?? '0', 'Delivery fee');
   const internalNotes = cleanText(body.internalNotes, 'Internal notes', 3000);
 
   const payment = parseMoney(body.paymentAmount);
@@ -261,9 +212,7 @@ export async function createAdminOrder(client, body, adminId) {
   const paymentReference = cleanText(body.paymentReference, 'Payment reference', 150);
   const paymentNotes = cleanText(body.paymentNotes, 'Payment notes', 1000);
 
-  const paymentDate = body.paymentDate
-    ? new Date(body.paymentDate)
-    : new Date();
+  const paymentDate = body.paymentDate ? new Date(body.paymentDate) : new Date();
 
   if (Number.isNaN(paymentDate.getTime())) {
     throw new ValidationError('Invalid payment date.');
@@ -273,22 +222,16 @@ export async function createAdminOrder(client, body, adminId) {
 
   try {
     const validated = await validateOrderItems(client, body.items);
-
     const subtotalKobo = toKobo(validated.totalAmount);
     const totalKobo = subtotalKobo + deliveryFee.kobo;
-
     const subtotalAmount = validated.totalAmount;
-    const totalAmount =
-      `${totalKobo / 100n}.${String(totalKobo % 100n).padStart(2, '0')}`;
+    const totalAmount = `${totalKobo / 100n}.${String(totalKobo % 100n).padStart(2, '0')}`;
 
     if (payment.kobo > totalKobo) {
-      throw new ValidationError(
-        'Initial payment cannot exceed the order total.'
-      );
+      throw new ValidationError('Initial payment cannot exceed the order total.');
     }
 
-    const paymentStatus =
-      payment.kobo === totalKobo ? 'fully_paid' : 'deposit_paid';
+    const paymentStatus = payment.kobo === totalKobo ? 'fully_paid' : 'deposit_paid';
 
     const customerId = await createCustomer(
       client,
@@ -299,26 +242,11 @@ export async function createAdminOrder(client, body, adminId) {
 
     const orderResult = await client.query(
       `INSERT INTO orders (
-         order_number,
-         customer_id,
-         customer_name,
-         whatsapp_number,
-         order_source,
-         order_channel,
-         status,
-         fulfilment_status,
-         delivery_city,
-         delivery_address,
-         delivery_notes,
-         delivery_date,
-         subtotal_amount,
-         delivery_fee,
-         total_amount,
-         currency,
-         payment_status,
-         internal_notes,
-         confirmed_at,
-         confirmed_by
+         order_number, customer_id, customer_name, whatsapp_number,
+         order_source, order_channel, status, fulfilment_status,
+         delivery_city, delivery_address, delivery_notes, delivery_date,
+         subtotal_amount, delivery_fee, total_amount, currency,
+         payment_status, internal_notes, confirmed_at, confirmed_by
        )
        VALUES (
          $1, $2, $3, $4, $5, $6,
@@ -417,7 +345,7 @@ export async function listAdminOrders(client, url) {
 
   if (
     paymentStatus &&
-    !['deposit_paid', 'fully_paid', 'refunded'].includes(paymentStatus)
+    !['unpaid', 'deposit_paid', 'fully_paid', 'refunded'].includes(paymentStatus)
   ) {
     throw new ValidationError('Invalid payment status filter.');
   }
@@ -452,9 +380,7 @@ export async function listAdminOrders(client, url) {
   addFilter('o.payment_status', paymentStatus);
   addFilter('o.fulfilment_status', fulfilmentStatus);
 
-  const where = conditions.length
-    ? `WHERE ${conditions.join(' AND ')}`
-    : '';
+  const where = conditions.length ? `WHERE ${conditions.join(' AND ')}` : '';
 
   const countResult = await client.query(
     `SELECT COUNT(*)::integer AS total
@@ -485,16 +411,12 @@ export async function listAdminOrders(client, url) {
        COALESCE(op.amount_paid, 0)::numeric(12,2) AS amount_paid
      FROM orders o
      LEFT JOIN (
-       SELECT
-         order_id,
-         COUNT(*)::integer AS item_count
+       SELECT order_id, COUNT(*)::integer AS item_count
        FROM order_items
        GROUP BY order_id
      ) oi ON oi.order_id = o.id
      LEFT JOIN (
-       SELECT
-         order_id,
-         SUM(amount)::numeric(12,2) AS amount_paid
+       SELECT order_id, SUM(amount)::numeric(12,2) AS amount_paid
        FROM order_payments
        GROUP BY order_id
      ) op ON op.order_id = o.id
@@ -520,9 +442,7 @@ export async function listAdminOrders(client, url) {
 /* GET ORDER DETAILS */
 
 export async function getAdminOrder(client, orderId) {
-  if (!isValidId(orderId)) {
-    throw new ValidationError('Invalid order ID.');
-  }
+  if (!isValidId(orderId)) throw new ValidationError('Invalid order ID.');
 
   const orderResult = await client.query(
     `SELECT * FROM orders WHERE id = $1 LIMIT 1`,
@@ -538,7 +458,6 @@ export async function getAdminOrder(client, orderId) {
        ORDER BY created_at ASC`,
       [orderId]
     ),
-
     client.query(
       `SELECT id, amount, payment_method, payment_reference,
               payment_date, notes, recorded_by, created_at
@@ -547,7 +466,6 @@ export async function getAdminOrder(client, orderId) {
        ORDER BY payment_date ASC`,
       [orderId]
     ),
-
     client.query(
       `SELECT id, amount, refund_method, refund_reference,
               refund_date, reason, recorded_by, created_at
@@ -556,7 +474,6 @@ export async function getAdminOrder(client, orderId) {
        LIMIT 1`,
       [orderId]
     ),
-
     client.query(
       `SELECT id, event_type, old_value, new_value,
               description, recorded_by, created_at
@@ -582,13 +499,8 @@ export async function getAdminOrder(client, orderId) {
 /* UPDATE ORDER DETAILS */
 
 export async function updateAdminOrder(client, orderId, body, adminId) {
-  if (!isValidId(orderId)) {
-    throw new ValidationError('Invalid order ID.');
-  }
-
-  if (!isValidId(adminId)) {
-    throw new ValidationError('Authenticated admin is required.');
-  }
+  if (!isValidId(orderId)) throw new ValidationError('Invalid order ID.');
+  if (!isValidId(adminId)) throw new ValidationError('Authenticated admin is required.');
 
   if (!body || typeof body !== 'object' || Array.isArray(body)) {
     throw new ValidationError('Invalid order update.');
@@ -629,7 +541,6 @@ export async function updateAdminOrder(client, orderId, body, adminId) {
 
     const assignments = [];
     const values = [];
-
     const add = (column, value) => {
       values.push(value);
       assignments.push(`${column} = $${values.length}`);
@@ -766,9 +677,7 @@ export async function recordAdminOrderPayment(client, orderId, body, adminId) {
   const reference = cleanText(body?.paymentReference, 'Payment reference', 150);
   const notes = cleanText(body?.notes, 'Payment notes', 1000);
 
-  const paymentDate = body?.paymentDate
-    ? new Date(body.paymentDate)
-    : new Date();
+  const paymentDate = body?.paymentDate ? new Date(body.paymentDate) : new Date();
 
   if (Number.isNaN(paymentDate.getTime())) {
     throw new ValidationError('Invalid payment date.');
@@ -825,8 +734,7 @@ export async function recordAdminOrderPayment(client, orderId, body, adminId) {
     );
 
     const newPaidKobo = paidKobo + payment.kobo;
-    const newStatus =
-      newPaidKobo >= totalKobo ? 'fully_paid' : 'deposit_paid';
+    const newStatus = newPaidKobo >= totalKobo ? 'fully_paid' : 'deposit_paid';
 
     await client.query(
       `UPDATE orders
@@ -874,9 +782,7 @@ export async function refundAdminOrder(client, orderId, body, adminId) {
   const reference = cleanText(body?.refundReference, 'Refund reference', 150);
   const reason = cleanText(body?.reason, 'Refund reason', 1000);
 
-  const refundDate = body?.refundDate
-    ? new Date(body.refundDate)
-    : new Date();
+  const refundDate = body?.refundDate ? new Date(body.refundDate) : new Date();
 
   if (Number.isNaN(refundDate.getTime())) {
     throw new ValidationError('Invalid refund date.');

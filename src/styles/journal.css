@@ -537,7 +537,7 @@
 
   .journal-hero {
     min-height: 300px;
-    background-position: 62% center;
+    background-position: right center;
   }
 
   .journal-hero-inner {
@@ -545,8 +545,10 @@
   }
 
   .journal-hero h1 {
-    max-width: 390px;
-    font-size: 38px;
+    width: 68%;
+    max-width: 235px;
+    font-size: clamp(29px, 7.8vw, 32px);
+    line-height: 1.14;
   }
 
   .journal-categories-section {

@@ -4,6 +4,7 @@ import { Link, useParams, useSearchParams } from 'react-router-dom'
 import {
   getPublicProduct,
   getProductImageUrl,
+  createDirectEnquiry,
 } from '../services/api.js'
 import { useCart } from '../context/CartContext.jsx'
 import './ProductDetails.css'
@@ -29,6 +30,8 @@ function ProductDetails() {
   const [error, setError] = useState('')
   const [quantity, setQuantity] = useState(1)
   const [addedToCart, setAddedToCart] = useState(false)
+  const [isSubmittingEnquiry, setIsSubmittingEnquiry] = useState(false)
+  const [enquiryError, setEnquiryError] = useState('')
 
   useEffect(() => {
     let isMounted = true
@@ -139,7 +142,7 @@ function ProductDetails() {
     setAddedToCart(true)
   }
 
-  function createWhatsAppUrl() {
+  function createWhatsAppUrl(enquiryReference) {
     if (!product) return '#'
 
     const productUrl =
@@ -157,11 +160,60 @@ function ProductDetails() {
         : ['Selection: Main product']),
       `Quantity: ${quantity}`,
       `Price: ${formatPrice(selectedPrice)}`,
+      ...(enquiryReference
+        ? [`Enquiry reference: ${enquiryReference}`]
+        : []),
       '',
       productUrl,
     ].join('\n')
 
     return `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`
+  }
+
+  async function handleOrderOnWhatsApp(event) {
+    event.preventDefault()
+
+    if (!product || isSubmittingEnquiry) return
+
+    setEnquiryError('')
+    setIsSubmittingEnquiry(true)
+
+    // Open the tab immediately so the browser does not block it after the API call.
+    const whatsappWindow = window.open('about:blank', '_blank')
+
+    if (!whatsappWindow) {
+      setEnquiryError(
+        'Please allow pop-ups for this website, then try ordering on WhatsApp again.',
+      )
+      setIsSubmittingEnquiry(false)
+      return
+    }
+
+    try {
+      const result = await createDirectEnquiry({
+        productId: product.id,
+        variationId: selectedVariation?.id || null,
+        quantity,
+        selectedOptions: [],
+      })
+
+      const enquiryReference = result.enquiry?.reference
+
+      if (!enquiryReference) {
+        throw new Error(
+          'Your enquiry could not be assigned a reference. Please try again.',
+        )
+      }
+
+      whatsappWindow.location.href = createWhatsAppUrl(enquiryReference)
+    } catch (err) {
+      whatsappWindow.close()
+      setEnquiryError(
+        err.message || 'Unable to save your enquiry. Please try again.',
+      )
+    } finally {
+      setIsSubmittingEnquiry(false)
+    }
   }
 
   if (isLoading) {
@@ -375,10 +427,21 @@ function ProductDetails() {
               href={createWhatsAppUrl()}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={handleOrderOnWhatsApp}
+              aria-disabled={isSubmittingEnquiry}
+              aria-busy={isSubmittingEnquiry}
             >
               <span aria-hidden="true">↗</span>
-              Order on WhatsApp
+              {isSubmittingEnquiry
+                ? 'Saving enquiry...'
+                : 'Order on WhatsApp'}
             </a>
+
+            {enquiryError && (
+              <p className="product-details-enquiry-error" role="alert">
+                {enquiryError}
+              </p>
+            )}
           </div>
 
           <p className="product-details-note">

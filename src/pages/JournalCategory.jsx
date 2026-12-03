@@ -73,9 +73,7 @@ export default function JournalCategory() {
           <Link to="/journal" className="journal-back-link">
             ← Back to Journal
           </Link>
-          <span className="journal-eyebrow">
-            Collection {category.number}
-          </span>
+
           <h1>{category.title}</h1>
           <p>{category.description}</p>
         </div>

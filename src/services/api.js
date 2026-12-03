@@ -71,6 +71,34 @@ export const updateAdminProduct = (id, product) =>
     body: JSON.stringify(product),
   })
 
+// Public product enquiries
+export const createDirectEnquiry = (enquiryData) =>
+  request('/api/enquiries', {
+    method: 'POST',
+    body: JSON.stringify(enquiryData),
+  })
+
+// Admin enquiries
+export const getAdminEnquiries = (params = {}) => {
+  const query = new URLSearchParams(params).toString()
+  return request(`/api/admin/enquiries${query ? `?${query}` : ''}`)
+}
+
+export const getAdminEnquiry = (id) =>
+  request(`/api/admin/enquiries/${encodeURIComponent(id)}`)
+
+export const updateAdminEnquiry = (id, updates) =>
+  request(`/api/admin/enquiries/${encodeURIComponent(id)}`, {
+    method: 'PATCH',
+    body: JSON.stringify(updates),
+  })
+
+export const convertAdminEnquiry = (id, conversionData) =>
+  request(`/api/admin/enquiries/${encodeURIComponent(id)}/convert`, {
+    method: 'POST',
+    body: JSON.stringify(conversionData),
+  })
+
 // Admin orders
 export const getAdminOrders = (params = {}) => {
   const query = new URLSearchParams(params).toString()

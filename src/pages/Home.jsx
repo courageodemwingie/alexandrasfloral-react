@@ -16,6 +16,7 @@ import '../styles/home-journal.css'
 import flyer1 from '../assets/flyer.webp'
 import flyer2 from '../assets/flyer 2.webp'
 import bridalImage from '../assets/bridal-bouquet-boutonnieres.webp'
+import bridalBoutonniereImage from '../assets/bridal-boutonniere-landscape.webp'
 import balloonPurple from '../assets/balloon-arrangement-purple.webp'
 import balloonGold from '../assets/balloon-arrangement-gold.webp'
 
@@ -126,11 +127,13 @@ function BridalCollection() {
         </div>
 
         <div className="home-bridal-content">
+          <h2 id="home-bridal-heading">
+            Flowers for <span>your forever.</span>
+          </h2>
 
           <p className="home-bridal-description">
-            We have beautiful
-            bridal bouquets and carefully finished boutonnieres created for your
-            special day.
+            Beautiful bridal bouquets and carefully finished boutonnieres
+            for your special day.
           </p>
 
           <Link
@@ -140,6 +143,13 @@ function BridalCollection() {
             Explore the Bridal Lookbook
             <span aria-hidden="true">→</span>
           </Link>
+
+          <img
+            className="home-bridal-supporting-image"
+            src={bridalBoutonniereImage}
+            alt="Pink rose boutonniere with baby's breath and ribbon on a suit"
+            loading="lazy"
+          />
         </div>
       </div>
     </section>
@@ -249,7 +259,7 @@ function FeaturedJournal() {
           </span>
 
           <h2 id="home-journal-heading">
-            Featured from the Journal
+            From the Journal
           </h2>
 
           <p>
@@ -295,10 +305,6 @@ function FeaturedJournal() {
                       {article.title}
                     </Link>
                   </h3>
-
-                  {article.excerpt && (
-                    <p>{article.excerpt}</p>
-                  )}
 
                   <Link
                     to={`/journal/${article.slug}`}

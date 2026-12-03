@@ -44,12 +44,12 @@ export default function AdminLayout() {
   const navigation = [
     { label: "Overview", path: "/admin", icon: "⌂", end: true },
     { label: "Products", path: "/admin/products", icon: "✿" },
+    { label: "Enquiries", path: "/admin/enquiries", icon: "✉" },
     { label: "Orders", path: "/admin/orders", icon: "▤" },
   ];
 
   return (
     <div className="admin-layout">
-      {/* Mobile drawer backdrop */}
       {menuOpen && (
         <button
           type="button"
@@ -59,7 +59,6 @@ export default function AdminLayout() {
         />
       )}
 
-      {/* Sidebar / mobile navigation drawer */}
       <aside
         id="admin-navigation"
         className={`admin-sidebar ${menuOpen ? "is-open" : ""}`}
@@ -130,7 +129,6 @@ export default function AdminLayout() {
         </div>
       </aside>
 
-      {/* Main content */}
       <main className="admin-main">
         <header className="admin-topbar">
           <div className="admin-topbar-start">

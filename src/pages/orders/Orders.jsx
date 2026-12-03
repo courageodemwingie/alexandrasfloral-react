@@ -26,6 +26,7 @@ const FILTERS = {
   ],
   paymentStatus: [
     ["", "All payment statuses"],
+    ["unpaid", "Unpaid"],
     ["deposit_paid", "Deposit paid"],
     ["fully_paid", "Fully paid"],
     ["refunded", "Refunded"],

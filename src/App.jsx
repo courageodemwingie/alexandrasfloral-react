@@ -25,6 +25,10 @@ import AdminDashboard from "./pages/admin/AdminDashboard.jsx";
 import AdminProducts from "./pages/admin/AdminProducts.jsx";
 import AdminProductForm from "./pages/admin/AdminProductForm.jsx";
 
+// Admin enquiry pages
+import AdminEnquiries from "./pages/admin/AdminEnquiries.jsx";
+import AdminEnquiryDetails from "./pages/admin/AdminEnquiryDetails.jsx";
+
 // Admin order pages
 import Orders from "./pages/orders/Orders.jsx";
 import CreateOrder from "./pages/orders/CreateOrder.jsx";
@@ -92,6 +96,13 @@ function AppLayout() {
             <Route path="products" element={<AdminProducts />} />
             <Route path="products/new" element={<AdminProductForm />} />
             <Route path="products/:productId" element={<AdminProductForm />} />
+
+            {/* Enquiries */}
+            <Route path="enquiries" element={<AdminEnquiries />} />
+            <Route
+              path="enquiries/:enquiryId"
+              element={<AdminEnquiryDetails />}
+            />
 
             {/* Orders */}
             <Route path="orders" element={<Orders />} />

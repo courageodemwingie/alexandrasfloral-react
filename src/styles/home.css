@@ -19,7 +19,7 @@
 
 .home-favourites-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 26px;
   max-width: 1080px;
   margin: 0 auto;
@@ -687,3 +687,42 @@
   }
 }
 
+
+/* ========================================
+   HOMEPAGE BRIDAL SUPPORTING IMAGE
+======================================== */
+
+.home-bridal-content {
+  width: 100%;
+}
+
+.home-bridal-content h2 {
+  margin: 0 0 20px;
+}
+
+.home-bridal-content h2 span {
+  display: block;
+  font-style: italic;
+}
+
+.home-bridal-description {
+  margin-bottom: 26px;
+}
+
+.home-bridal-supporting-image {
+  display: block;
+  width: 100%;
+  max-width: 440px;
+  aspect-ratio: 4 / 3;
+  margin-top: 28px;
+  object-fit: cover;
+  object-position: center;
+}
+
+@media (max-width: 768px) {
+  .home-bridal-supporting-image {
+    width: 100%;
+    max-width: 440px;
+    margin: 26px auto 0;
+  }
+}
