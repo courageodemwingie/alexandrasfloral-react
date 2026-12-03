@@ -134,12 +134,12 @@ const faqCategories = [
       {
         question: 'Do you provide bridal bouquets?',
         answer:
-          'Yes. Alexandra’s Floral offers bridal bouquet arrangements. Visit our Bridal Lookbook for inspiration and contact us on WhatsApp to discuss your requirements.',
+          'Yes. Alexandra’s Floral offers bridal bouquet arrangements. Visit our Bridal Lookbook for inspiration and contact us to discuss your arrangment.',
       },
       {
         question: 'Can I order flowers for weddings and events?',
         answer:
-          'You can contact us on WhatsApp to discuss the flowers and arrangements you need for your wedding or special event.',
+          'Yes You can. click to discuss the flowers and arrangements you need for your wedding or special event.',
       },
       {
         question: 'Can I request customised wedding flowers?',

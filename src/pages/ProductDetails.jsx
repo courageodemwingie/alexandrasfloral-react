@@ -29,7 +29,6 @@ function ProductDetails() {
   const [error, setError] = useState('')
   const [quantity, setQuantity] = useState(1)
   const [addedToCart, setAddedToCart] = useState(false)
-  const [showMainProductImage, setShowMainProductImage] = useState(true)
 
   useEffect(() => {
     let isMounted = true
@@ -66,13 +65,17 @@ function ProductDetails() {
 
   const variations = product?.variations || []
 
+  // No variation is selected by default.
+  // The main product and its base price are the default selection.
   const selectedVariation = useMemo(() => {
     const variationId = searchParams.get('variation')
+
+    if (!variationId) return null
 
     return (
       variations.find(
         (variation) => variation.id === variationId
-      ) || variations[0] || null
+      ) || null
     )
   }, [variations, searchParams])
 
@@ -83,21 +86,21 @@ function ProductDetails() {
   const hasVariablePricing =
     product?.has_variable_pricing === true
 
+  // Main product uses base_price.
+  // A selected variation uses its own price when variable pricing is enabled.
   const selectedPrice = product
-    ? hasVariablePricing
-      ? Number(selectedVariation?.price || 0)
+    ? hasVariablePricing && selectedVariation
+      ? Number(selectedVariation.price || 0)
       : Number(product.base_price || 0)
     : 0
 
   const mainProductImageKey =
     product?.main_image_key || variations[0]?.image_key
 
-  const selectedImageKey = showMainProductImage
-    ? mainProductImageKey
-    : selectedVariation?.image_key || mainProductImageKey
+  const selectedImageKey =
+    selectedVariation?.image_key || mainProductImageKey
 
-  const selectedImageUrl =
-    getProductImageUrl(selectedImageKey)
+  const selectedImageUrl = getProductImageUrl(selectedImageKey)
 
   const formatPrice = (price) =>
     new Intl.NumberFormat('en-NG', {
@@ -106,17 +109,21 @@ function ProductDetails() {
       maximumFractionDigits: 0,
     }).format(Number(price) || 0)
 
-  const selectVariation = (variation) => {
-    setSearchParams({ variation: variation.id })
-    setShowMainProductImage(false)
+  function selectMainProduct() {
+    setSearchParams({}, { replace: true })
     setAddedToCart(false)
   }
 
-  const handleAddToCart = () => {
-    if (!product) return
+  function selectVariation(variation) {
+    setSearchParams(
+      { variation: variation.id },
+      { replace: true }
+    )
+    setAddedToCart(false)
+  }
 
-    // Variable-priced products must have a selected variation.
-    if (hasVariablePricing && !selectedVariation) return
+  function handleAddToCart() {
+    if (!product) return
 
     const productWithSelectedPrice = {
       ...product,
@@ -132,7 +139,7 @@ function ProductDetails() {
     setAddedToCart(true)
   }
 
-  const createWhatsAppUrl = () => {
+  function createWhatsAppUrl() {
     if (!product) return '#'
 
     const productUrl =
@@ -147,7 +154,7 @@ function ProductDetails() {
       `Product: ${product.name}`,
       ...(selectedVariation
         ? [`Variation: ${selectedVariation.name}`]
-        : []),
+        : ['Selection: Main product']),
       `Quantity: ${quantity}`,
       `Price: ${formatPrice(selectedPrice)}`,
       '',
@@ -203,23 +210,6 @@ function ProductDetails() {
     )
   }
 
-  // Only variable-priced products require variations.
-  if (hasVariablePricing && !selectedVariation) {
-    return (
-      <main className="product-details-page">
-        <div className="product-details-not-found">
-          <h1>Product unavailable</h1>
-          <p>
-            This product currently has no available pricing options.
-          </p>
-          <Link to="/shop" className="product-details-back-link">
-            Explore the shop
-          </Link>
-        </div>
-      </main>
-    )
-  }
-
   return (
     <main className="product-details-page">
       <nav className="product-details-breadcrumb" aria-label="Breadcrumb">
@@ -240,16 +230,14 @@ function ProductDetails() {
 
       <section className="product-details-layout">
         <div className="product-details-gallery">
-
-          {/* Main product image and selected variation image */}
           <div className="product-details-main-image">
             {selectedImageUrl ? (
               <img
                 src={selectedImageUrl}
                 alt={
-                  showMainProductImage || !selectedVariation
-                    ? product.name
-                    : `${product.name} - ${selectedVariation.name}`
+                  selectedVariation
+                    ? `${product.name} - ${selectedVariation.name}`
+                    : product.name
                 }
               />
             ) : (
@@ -259,15 +247,13 @@ function ProductDetails() {
             )}
           </div>
 
-          {/* Main product and variation thumbnails */}
           <div className="product-details-thumbnails">
-
             <button
               type="button"
-              className={showMainProductImage ? 'active' : ''}
-              onClick={() => setShowMainProductImage(true)}
-              aria-label="View main product image"
-              aria-pressed={showMainProductImage}
+              className={!selectedVariation ? 'active' : ''}
+              onClick={selectMainProduct}
+              aria-label="Select main product"
+              aria-pressed={!selectedVariation}
             >
               {mainProductImageKey ? (
                 <img
@@ -289,7 +275,6 @@ function ProductDetails() {
               )
 
               const isSelected =
-                !showMainProductImage &&
                 selectedVariation?.id === variation.id
 
               return (
@@ -298,7 +283,7 @@ function ProductDetails() {
                   type="button"
                   className={isSelected ? 'active' : ''}
                   onClick={() => selectVariation(variation)}
-                  aria-label={`View ${variation.name}`}
+                  aria-label={`Select ${variation.name}`}
                   aria-pressed={isSelected}
                 >
                   {imageUrl ? (
@@ -316,11 +301,9 @@ function ProductDetails() {
                 </button>
               )
             })}
-
           </div>
         </div>
 
-        {/* Product information */}
         <div className="product-details-information">
           <p className="product-details-eyebrow">
             {categoryName || "ALEXANDRA'S FLORAL"}
@@ -338,7 +321,6 @@ function ProductDetails() {
             </p>
           )}
 
-          {/* Show selected option only when variations exist */}
           {selectedVariation && (
             <div className="product-details-selected-variation">
               <span>Selected option</span>
@@ -346,15 +328,12 @@ function ProductDetails() {
             </div>
           )}
 
-          {/* Quantity and Add to Cart */}
           <div className="product-details-purchase">
             <div className="product-details-quantity">
               <button
                 type="button"
                 onClick={() =>
-                  setQuantity((current) =>
-                    Math.max(1, current - 1)
-                  )
+                  setQuantity((current) => Math.max(1, current - 1))
                 }
                 aria-label="Decrease quantity"
                 disabled={quantity <= 1}
@@ -390,7 +369,6 @@ function ProductDetails() {
             </p>
           )}
 
-          {/* WhatsApp ordering */}
           <div className="product-details-whatsapp">
             <a
               className="product-details-whatsapp-button"

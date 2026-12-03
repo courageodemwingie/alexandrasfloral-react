@@ -1,3 +1,4 @@
+
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 
 import AnnouncementBar from "./components/AnnouncementBar.jsx";
@@ -13,6 +14,7 @@ import Checkout from "./pages/Checkout.jsx";
 import BridalLookbook from "./pages/BridalLookbook.jsx";
 import FAQ from "./pages/FAQ.jsx";
 import About from "./pages/About.jsx";
+import Contact from "./pages/Contact.jsx";
 
 // Admin pages
 import AdminLogin from "./pages/admin/AdminLogin.jsx";
@@ -63,6 +65,9 @@ function AppLayout() {
         <Route path="/bridal-lookbook" element={<BridalLookbook />} />
         <Route path="/faq" element={<FAQ />} />
         <Route path="/about" element={<About />} />
+        <Route path="/contact" element={<Contact />} />
+
+        {/* Journal */}
         <Route path="/journal" element={<Journal />} />
         <Route
           path="/journal/category/:categorySlug"
