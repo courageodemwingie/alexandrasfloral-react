@@ -15,19 +15,32 @@ function ProductCard({ product, badgeLabel }) {
       maximumFractionDigits: 0,
     }).format(Number(price) || 0)
 
-  const prices = hasVariablePricing
+  const basePrice =
+    product.base_price !== null &&
+    product.base_price !== undefined &&
+    product.base_price !== ''
+      ? Number(product.base_price)
+      : null
+
+  const hasBasePrice =
+    basePrice !== null &&
+    Number.isFinite(basePrice) &&
+    basePrice > 0
+
+  const variationPrices = hasVariablePricing
     ? variations
         .map((variation) => Number(variation.price))
-        .filter(Number.isFinite)
-    : [Number(product.base_price)].filter(Number.isFinite)
+        .filter((price) => Number.isFinite(price) && price > 0)
+    : []
 
-  const lowestPrice = prices.length ? Math.min(...prices) : 0
-  const highestPrice = prices.length ? Math.max(...prices) : 0
+  let priceDisplay = 'Price on request'
 
-  const priceDisplay =
-    lowestPrice === highestPrice
-      ? formatPrice(lowestPrice)
-      : `From ${formatPrice(lowestPrice)}`
+  if (hasBasePrice) {
+    priceDisplay = formatPrice(basePrice)
+  } else if (variationPrices.length > 0) {
+    const lowestPrice = Math.min(...variationPrices)
+    priceDisplay = `From ${formatPrice(lowestPrice)}`
+  }
 
   const mainImageKey =
     product.main_image_key || firstVariation?.image_key
