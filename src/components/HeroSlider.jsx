@@ -22,6 +22,7 @@ const slides = [
     id: 2,
     category: 'BRIDAL BOUQUETS',
     title: 'For the day you imagined.',
+    mobileTitle: ['For the day', 'you', 'imagined.'],
     description:
       'Elegant floral arrangements created to complement your bridal dress.',
     image: bridalImage,
@@ -82,7 +83,23 @@ function HeroSlider() {
                 {slide.category}
               </span>
 
-              <h1>{slide.title}</h1>
+              <h1>
+                {slide.mobileTitle ? (
+                  <>
+                    <span className="hero-title-desktop">
+                      {slide.title}
+                    </span>
+
+                    <span className="hero-title-mobile">
+                      {slide.mobileTitle.map((line, lineIndex) => (
+                        <span key={lineIndex}>{line}</span>
+                      ))}
+                    </span>
+                  </>
+                ) : (
+                  slide.title
+                )}
+              </h1>
 
               <p>{slide.description}</p>
 

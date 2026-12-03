@@ -53,11 +53,7 @@ function HomePromotion() {
       <div className="home-gift-featured">
         <div className="home-gift-heading">
           <span>MAKE EVERY MOMENT SPECIAL</span>
-          <h2>Gifts worth celebrating.</h2>
-          <p>
-            Thoughtful surprises and beautiful details for
-            the people who make life special.
-          </p>
+  
         </div>
 
         <div className="home-gift-grid">
@@ -75,10 +71,8 @@ function HomePromotion() {
             </div>
 
             <div className="home-gift-card-content">
-              <h3>Balloon Surprises</h3>
-              <span>
-                Explore gifts <span aria-hidden="true">→</span>
-              </span>
+              <h3>Surprises</h3>
+              
             </div>
           </Link>
 
@@ -96,10 +90,8 @@ function HomePromotion() {
             </div>
 
             <div className="home-gift-card-content">
-              <h3>Celebration Gifts</h3>
-              <span>
-                Explore gifts <span aria-hidden="true">→</span>
-              </span>
+              <h3>Anniversaries </h3>
+              
             </div>
           </Link>
         </div>
@@ -134,15 +126,10 @@ function BridalCollection() {
         </div>
 
         <div className="home-bridal-content">
-          <h2 id="home-bridal-heading">
-            The Bridal
-            <span>Collection</span>
-          </h2>
 
           <p className="home-bridal-description">
-            Every detail deserves a little thought. From beautiful
-            bridal bouquets to carefully finished boutonnieres,
-            discover floral designs created to be part of your
+            We have beautiful
+            bridal bouquets and carefully finished boutonnieres created for your
             special day.
           </p>
 
@@ -317,7 +304,7 @@ function FeaturedJournal() {
                     to={`/journal/${article.slug}`}
                     className="home-journal-read-link"
                   >
-                    Read the story <span aria-hidden="true">→</span>
+                    Read story <span aria-hidden="true">→</span>
                   </Link>
                 </div>
               </article>
