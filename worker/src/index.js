@@ -19,11 +19,14 @@ import {
   refundAdminOrder,
 } from "./admin-orders.js";
 
+import { getAdminAnalytics } from "./admin-analytics.js";
+
 import {
   listAdminEnquiries,
   getAdminEnquiry,
   updateAdminEnquiry,
   convertAdminEnquiry,
+  deleteAdminEnquiry,
 } from "./admin-enquiries.js";
 
 import {
@@ -135,7 +138,6 @@ function jsonResponse(data, status = 200, origin = null, extraHeaders = {}) {
 
 function isJsonRequest(request) {
   const contentType = request.headers.get("Content-Type") || "";
-
   const mediaType = contentType.split(";")[0].trim().toLowerCase();
 
   return mediaType === "application/json";
@@ -438,8 +440,7 @@ export default {
           headers,
         });
       }
-
-      // Admin login.
+            // Admin login.
       if (url.pathname === "/api/auth/login" && request.method === "POST") {
         const parsed = await readJsonBody(request);
 
@@ -633,7 +634,6 @@ export default {
 
         if (result.resetToken) {
           const frontendOrigin = origin;
-
           const resetUrl = new URL("/admin/reset-password", frontendOrigin);
 
           resetUrl.searchParams.set("token", result.resetToken);
@@ -794,6 +794,7 @@ export default {
           },
         );
       }
+
       // Create a cart checkout order.
       if (url.pathname === "/api/orders" && request.method === "POST") {
         const rateLimit = await checkPublicRateLimit(
@@ -874,6 +875,42 @@ export default {
         );
 
         return jsonResponse(result, 201, origin);
+      }
+
+      // Admin dashboard analytics.
+      if (
+        url.pathname === "/api/admin/analytics" &&
+        request.method === "GET"
+      ) {
+        const result = await withDatabase(env, async (client) => {
+          const admin = await requireAdmin(client, request);
+
+          if (!admin) {
+            return {
+              status: 401,
+              data: {
+                success: false,
+                message: "Not authenticated.",
+              },
+            };
+          }
+
+          const analytics = await getAdminAnalytics(client, url);
+
+          if (!analytics.success) {
+            return {
+              status: analytics.status || 400,
+              data: analytics,
+            };
+          }
+
+          return {
+            status: 200,
+            data: analytics,
+          };
+        });
+
+        return jsonResponse(result.data, result.status, origin);
       }
 
       // Admin enquiry list and filters.
@@ -1005,8 +1042,7 @@ export default {
 
         return jsonResponse(result.data, result.status, origin);
       }
-
-      // Convert an enquiry into an official paid/deposit-paid order.
+            // Convert an enquiry into an official paid/deposit-paid order.
       if (
         adminEnquiryMatch &&
         adminEnquiryMatch[2] === "convert" &&
@@ -1060,6 +1096,48 @@ export default {
           return {
             status: 201,
             data: converted,
+          };
+        });
+
+        return jsonResponse(result.data, result.status, origin);
+      }
+
+      // Delete an individual admin enquiry.
+      if (
+        adminEnquiryMatch &&
+        !adminEnquiryMatch[2] &&
+        request.method === "DELETE"
+      ) {
+        const enquiryId = decodeURIComponent(adminEnquiryMatch[1]);
+
+        const result = await withDatabase(env, async (client) => {
+          const admin = await requireAdmin(client, request);
+
+          if (!admin) {
+            return {
+              status: 401,
+              data: {
+                success: false,
+                message: "Not authenticated.",
+              },
+            };
+          }
+
+          const deleted = await deleteAdminEnquiry(client, enquiryId);
+
+          if (!deleted) {
+            return {
+              status: 404,
+              data: {
+                success: false,
+                message: "Enquiry not found.",
+              },
+            };
+          }
+
+          return {
+            status: 200,
+            data: deleted,
           };
         });
 
@@ -1264,6 +1342,7 @@ export default {
 
         return jsonResponse(result.data, result.status, origin);
       }
+
       // Admin order updates.
       if (adminOrderMatch && request.method === "PATCH") {
         const parsed = await readJsonBody(request);
@@ -1300,6 +1379,7 @@ export default {
             parsed.body,
             admin.id,
           );
+
           if (!updated) {
             return {
               status: 404,
@@ -1318,6 +1398,7 @@ export default {
 
         return jsonResponse(result.data, result.status, origin);
       }
+
       // Public active product categories.
       if (
         url.pathname === "/api/categories" &&
@@ -1386,6 +1467,7 @@ export default {
           }
         );
       }
+
       // Admin product list and filters.
       if (url.pathname === "/api/admin/products" && request.method === "GET") {
         const result = await withDatabase(env, async (client) => {
@@ -1448,7 +1530,6 @@ export default {
       }
 
       // Upload an image to R2.
-
       if (url.pathname === "/api/admin/uploads" && request.method === "POST") {
         const result = await withDatabase(env, async (client) => {
           const admin = await requireAdmin(client, request);

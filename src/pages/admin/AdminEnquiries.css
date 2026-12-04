@@ -392,3 +392,74 @@
     justify-content: space-between;
   }
 }
+
+/* Search */
+.admin-enquiries-search {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: 380px;
+  min-height: 42px;
+  padding: 0 13px;
+  border: 1px solid #e5dadd;
+  border-radius: 5px;
+  background: #fff;
+}
+
+.admin-enquiries-search input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: #44383c;
+  font: inherit;
+  font-size: 0.84rem;
+}
+
+.admin-enquiries-search input::placeholder {
+  color: #a29599;
+}
+
+.admin-enquiries-search:focus-within {
+  border-color: #946777;
+  box-shadow: 0 0 0 2px rgba(148, 103, 119, 0.1);
+}
+
+/* Summary cards */
+.admin-enquiries-summary {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.admin-enquiries-summary-card {
+  min-width: 0;
+}
+
+.admin-enquiries-summary-card strong {
+  overflow-wrap: anywhere;
+}
+
+/* Search and filters layout */
+.admin-enquiries-toolbar {
+  align-items: flex-end;
+}
+
+@media (max-width: 900px) {
+  .admin-enquiries-search {
+    max-width: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .admin-enquiries-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .admin-enquiries-summary-card:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .admin-enquiries-search {
+    width: 100%;
+  }
+}

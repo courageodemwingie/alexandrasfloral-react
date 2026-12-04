@@ -91,9 +91,7 @@ function BridalLookbook() {
 
       {/* BOUQUET COLLECTION */}
       <section className="bridal-section bridal-bouquets">
-        <div className="bridal-section-heading">
-          <h2>The Bridal Bouquet Collection</h2>
-        </div>
+        
 
         <div className="bridal-bouquet-grid">
           {bouquets.map((bouquet) => (

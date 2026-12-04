@@ -672,3 +672,57 @@ export async function convertAdminEnquiry(
     throw error;
   }
 }
+
+export async function deleteAdminEnquiry(client, enquiryId) {
+  if (!isValidId(enquiryId)) {
+    throw new ValidationError('Invalid enquiry ID.');
+  }
+
+  await client.query('BEGIN');
+
+  try {
+    const result = await client.query(
+      `SELECT id, status, converted_order_id
+       FROM enquiries
+       WHERE id = $1
+       FOR UPDATE`,
+      [enquiryId]
+    );
+
+    const enquiry = result.rows[0];
+
+    if (!enquiry) {
+      await client.query('ROLLBACK');
+      return null;
+    }
+
+    if (enquiry.status === 'converted' || enquiry.converted_order_id) {
+      throw new ValidationError(
+        'A converted enquiry cannot be deleted because it is linked to an official order.'
+      );
+    }
+
+    await client.query(
+      'DELETE FROM enquiry_items WHERE enquiry_id = $1',
+      [enquiryId]
+    );
+
+    await client.query(
+      'DELETE FROM enquiries WHERE id = $1',
+      [enquiryId]
+    );
+
+    await client.query('COMMIT');
+
+    return {
+      success: true,
+      message: 'Enquiry deleted successfully.',
+    };
+  } catch (error) {
+    await client.query('ROLLBACK').catch((rollbackError) => {
+      console.error('Enquiry deletion rollback failed:', rollbackError);
+    });
+
+    throw error;
+  }
+}

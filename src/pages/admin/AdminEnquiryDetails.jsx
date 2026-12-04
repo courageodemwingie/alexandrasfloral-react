@@ -1,10 +1,13 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
+
 import {
   getAdminEnquiry,
   updateAdminEnquiry,
   convertAdminEnquiry,
+  deleteAdminEnquiry,
 } from '../../services/api.js';
+
 import './AdminEnquiryDetails.css';
 
 function formatMoney(amount, currency = 'NGN') {
@@ -107,6 +110,7 @@ export default function AdminEnquiryDetails() {
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [converting, setConverting] = useState(false);
+  const [deleting, setDeleting] = useState(false);
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
   const [showConversion, setShowConversion] = useState(false);
@@ -177,6 +181,34 @@ export default function AdminEnquiryDetails() {
       setError(err.message || 'Unable to save enquiry details.');
     } finally {
       setSaving(false);
+    }
+  };
+
+  const handleDelete = async () => {
+    if (enquiry?.status === 'converted' || enquiry?.converted_order_id) {
+      setError('Converted enquiries cannot be deleted.');
+      return;
+    }
+
+    const confirmed = window.confirm(
+      'Delete this enquiry permanently? This action cannot be undone.'
+    );
+
+    if (!confirmed) return;
+
+    setDeleting(true);
+    setError('');
+    setNotice('');
+
+    try {
+      await deleteAdminEnquiry(enquiryId);
+      navigate('/admin/enquiries', {
+        state: { notice: 'Enquiry deleted successfully.' },
+      });
+    } catch (err) {
+      setError(err.message || 'Unable to delete this enquiry.');
+    } finally {
+      setDeleting(false);
     }
   };
 
@@ -260,9 +292,22 @@ export default function AdminEnquiryDetails() {
           <p>Received {formatDate(enquiry.created_at)}</p>
         </div>
 
-        <span className={`admin-enquiry-status status-${enquiry.status}`}>
-          {getStatusLabel(enquiry.status)}
-        </span>
+        <div className="admin-enquiry-heading-actions">
+          <span className={`admin-enquiry-status status-${enquiry.status}`}>
+            {getStatusLabel(enquiry.status)}
+          </span>
+
+          {!isConverted && !enquiry.converted_order_id && (
+            <button
+              type="button"
+              className="admin-enquiry-delete-button"
+              onClick={handleDelete}
+              disabled={deleting || saving || converting}
+            >
+              {deleting ? 'Deleting...' : 'Delete enquiry'}
+            </button>
+          )}
+        </div>
       </div>
 
       {error && (
@@ -299,7 +344,7 @@ export default function AdminEnquiryDetails() {
             <form onSubmit={handleSave} className="admin-enquiry-form">
               <div className="admin-enquiry-form-grid">
                 <label>
-                  Customer name
+                  Sender name
                   <input
                     name="customerName"
                     value={form.customerName}
@@ -310,7 +355,18 @@ export default function AdminEnquiryDetails() {
                 </label>
 
                 <label>
-                  WhatsApp number
+                  Email address (optional)
+                  <input
+                    type="email"
+                    name="email"
+                    value={form.email}
+                    onChange={handleChange}
+                    disabled={isConverted}
+                  />
+                </label>
+
+                <label>
+                  Phone contact
                   <input
                     name="whatsappNumber"
                     value={form.whatsappNumber}
@@ -393,7 +449,7 @@ export default function AdminEnquiryDetails() {
                 rel="noopener noreferrer"
                 className="admin-enquiry-whatsapp"
               >
-                Contact customer on WhatsApp
+                Message customer on WhatsApp
               </a>
             )}
           </section>

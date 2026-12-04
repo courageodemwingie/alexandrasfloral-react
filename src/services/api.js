@@ -1,4 +1,3 @@
-
 const API_BASE_URL =
   import.meta.env.VITE_API_BASE_URL ??
   (import.meta.env.DEV ? 'http://localhost:8787' : '')
@@ -99,6 +98,11 @@ export const convertAdminEnquiry = (id, conversionData) =>
     body: JSON.stringify(conversionData),
   })
 
+export const deleteAdminEnquiry = (id) =>
+  request(`/api/admin/enquiries/${encodeURIComponent(id)}`, {
+    method: 'DELETE',
+  })
+
 // Admin orders
 export const getAdminOrders = (params = {}) => {
   const query = new URLSearchParams(params).toString()
@@ -134,6 +138,23 @@ export const refundAdminOrder = (orderId, refundData) =>
     body: JSON.stringify(refundData),
   })
 
+// Admin dashboard analytics
+export const getAdminAnalytics = ({
+  startDate,
+  endDate,
+} = {}) => {
+  const params = new URLSearchParams()
+
+  if (startDate) params.set('startDate', startDate)
+  if (endDate) params.set('endDate', endDate)
+
+  const query = params.toString()
+
+  return request(
+    `/api/admin/analytics${query ? `?${query}` : ''}`,
+  )
+}
+
 // Admin image uploads
 export async function uploadAdminImage(file) {
   const formData = new FormData()
@@ -159,7 +180,7 @@ export async function uploadAdminImage(file) {
   return data
 }
 
-// Product images: use the configured image server
+// Product images
 export function getProductImageUrl(imageKey) {
   if (!imageKey) return ''
 

@@ -4,7 +4,6 @@ import { Link, useParams, useSearchParams } from 'react-router-dom'
 import {
   getPublicProduct,
   getProductImageUrl,
-  createDirectEnquiry,
 } from '../services/api.js'
 import { useCart } from '../context/CartContext.jsx'
 import './ProductDetails.css'
@@ -30,8 +29,6 @@ function ProductDetails() {
   const [error, setError] = useState('')
   const [quantity, setQuantity] = useState(1)
   const [addedToCart, setAddedToCart] = useState(false)
-  const [isSubmittingEnquiry, setIsSubmittingEnquiry] = useState(false)
-  const [enquiryError, setEnquiryError] = useState('')
 
   useEffect(() => {
     let isMounted = true
@@ -142,7 +139,7 @@ function ProductDetails() {
     setAddedToCart(true)
   }
 
-  function createWhatsAppUrl(enquiryReference) {
+  function createWhatsAppUrl() {
     if (!product) return '#'
 
     const productUrl =
@@ -152,68 +149,21 @@ function ProductDetails() {
         : '')
 
     const message = [
-      "Hello, I'd like to place an order.",
+      "Hello, I'd like to enquire about this product.",
       '',
       `Product: ${product.name}`,
       ...(selectedVariation
         ? [`Variation: ${selectedVariation.name}`]
         : ['Selection: Main product']),
       `Quantity: ${quantity}`,
-      `Price: ${formatPrice(selectedPrice)}`,
-      ...(enquiryReference
-        ? [`Enquiry reference: ${enquiryReference}`]
-        : []),
+      `Displayed price: ${formatPrice(selectedPrice * quantity)}`,
+      '',
+      'Please let me know about availability and delivery.',
       '',
       productUrl,
     ].join('\n')
 
     return `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`
-  }
-
-  async function handleOrderOnWhatsApp(event) {
-    event.preventDefault()
-
-    if (!product || isSubmittingEnquiry) return
-
-    setEnquiryError('')
-    setIsSubmittingEnquiry(true)
-
-    // Open the tab immediately so the browser does not block it after the API call.
-    const whatsappWindow = window.open('about:blank', '_blank')
-
-    if (!whatsappWindow) {
-      setEnquiryError(
-        'Please allow pop-ups for this website, then try ordering on WhatsApp again.',
-      )
-      setIsSubmittingEnquiry(false)
-      return
-    }
-
-    try {
-      const result = await createDirectEnquiry({
-        productId: product.id,
-        variationId: selectedVariation?.id || null,
-        quantity,
-        selectedOptions: [],
-      })
-
-      const enquiryReference = result.enquiry?.reference
-
-      if (!enquiryReference) {
-        throw new Error(
-          'Your enquiry could not be assigned a reference. Please try again.',
-        )
-      }
-
-      whatsappWindow.location.href = createWhatsAppUrl(enquiryReference)
-    } catch (err) {
-      whatsappWindow.close()
-      setEnquiryError(
-        err.message || 'Unable to save your enquiry. Please try again.',
-      )
-    } finally {
-      setIsSubmittingEnquiry(false)
-    }
   }
 
   if (isLoading) {
@@ -427,26 +377,11 @@ function ProductDetails() {
               href={createWhatsAppUrl()}
               target="_blank"
               rel="noopener noreferrer"
-              onClick={handleOrderOnWhatsApp}
-              aria-disabled={isSubmittingEnquiry}
-              aria-busy={isSubmittingEnquiry}
             >
               <span aria-hidden="true">↗</span>
-              {isSubmittingEnquiry
-                ? 'Saving enquiry...'
-                : 'Order on WhatsApp'}
+              Order on WhatsApp
             </a>
-
-            {enquiryError && (
-              <p className="product-details-enquiry-error" role="alert">
-                {enquiryError}
-              </p>
-            )}
           </div>
-
-          <p className="product-details-note">
-            Beautifully prepared with care by Alexandra's Floral.
-          </p>
         </div>
       </section>
     </main>
