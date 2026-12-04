@@ -136,11 +136,32 @@ const faqCategories = [
   },
 ]
 
+function ExternalArrow() {
+  return (
+    <svg
+      className="faq-contact-arrow"
+      viewBox="0 0 20 20"
+      fill="none"
+      aria-hidden="true"
+    >
+      <path
+        d="M5 15L15 5M6 5H15V14"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  )
+}
+
 function FAQ() {
   const [openCategory, setOpenCategory] = useState(null)
 
   const toggleCategory = (index) => {
-    setOpenCategory((current) => (current === index ? null : index))
+    setOpenCategory((current) =>
+      current === index ? null : index
+    )
   }
 
   return (
@@ -182,7 +203,11 @@ function FAQ() {
                     onClick={() => toggleCategory(index)}
                   >
                     <span>{category.title}</span>
-                    <span className="faq-toggle-icon" aria-hidden="true">
+
+                    <span
+                      className="faq-toggle-icon"
+                      aria-hidden="true"
+                    >
                       {isOpen ? '−' : '+'}
                     </span>
                   </button>
@@ -213,8 +238,12 @@ function FAQ() {
         {/* CONTACT SUPPORT */}
         <section className="faq-contact-section">
           <div>
-            <span className="faq-eyebrow">WE'RE HAPPY TO HELP</span>
+            <span className="faq-eyebrow">
+              WE'RE HAPPY TO HELP
+            </span>
+
             <h2>Still have a question?</h2>
+
             <p>
               Can't find the answer you're looking for?
               Send us a message and our team will be happy to assist.
@@ -227,7 +256,12 @@ function FAQ() {
             target="_blank"
             rel="noopener noreferrer"
           >
-            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <svg
+              className="faq-whatsapp-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              aria-hidden="true"
+            >
               <path
                 d="M20 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20l1.2-4.4A8.4 8.4 0 1 1 20 11.5Z"
                 stroke="currentColor"
@@ -241,15 +275,19 @@ function FAQ() {
                 strokeLinecap="round"
               />
             </svg>
-            Chat with us on WhatsApp
-            <span aria-hidden="true">↗</span>
+
+            <span>Chat with us on WhatsApp</span>
+
+            <ExternalArrow />
           </a>
 
           <a
             href="mailto:info@alexandrasfloral.com"
             className="faq-email-link"
           >
-            Or email us at info@alexandrasfloral.com
+            <span>Prefer email?</span>
+            <strong>info@alexandrasfloral.com</strong>
+            <ExternalArrow />
           </a>
         </section>
       </div>

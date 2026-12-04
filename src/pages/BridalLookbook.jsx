@@ -14,37 +14,43 @@ const WHATSAPP_NUMBER = '2348133695329'
 
 const bouquets = [
   {
-    name: 'The Blush Collection',
-    description: 'Soft pinks, delicate whites and romantic details.',
+    name: 'The Exotic Rose Collection',
+    description:
+      'A beautiful selection of exotic imported roses with their lush petals and distinctive charm.',
     image: bridal1,
   },
   {
-    name: 'The Classic Romance',
-    description: 'A beautiful blend of red roses and soft florals.',
+    name: 'Ranunculus in Bloom',
+    description:
+      'Layered ranunculus blooms bring depth, texture and a beautiful interplay of colours to this arrangement.',
     image: bridal2,
   },
   {
-    name: 'The Pink Garden',
-    description: 'An expressive arrangement in beautiful shades of pink.',
+    name: 'The Chrysanthemum Edit',
+    description:
+      'A vibrant arrangement of chrysanthemums, roses, limonium, & veronica.',
     image: bridal3,
   },
 ]
 
 const brides = [
   {
-    name: 'A Moment in Bloom',
+    name: "Brides of Alexandra",
     image: bride1,
     position: 'center 35%',
+    alt: 'Bride holding her wedding bouquet in an elegant lace gown',
   },
   {
-    name: 'The Romance of Pink',
+    name: "Brides of Alexandra",
     image: bride2,
     position: 'center 30%',
+    alt: 'Bride holding a pink floral bouquet in her wedding dress',
   },
   {
-    name: 'A Colourful Beginning',
+    name: "Brides of Alexandra",
     image: bride3,
     position: 'center 35%',
+    alt: 'Bride holding a colourful wedding bouquet',
   },
 ]
 
@@ -91,8 +97,6 @@ function BridalLookbook() {
 
       {/* BOUQUET COLLECTION */}
       <section className="bridal-section bridal-bouquets">
-        
-
         <div className="bridal-bouquet-grid">
           {bouquets.map((bouquet) => (
             <button
@@ -118,8 +122,13 @@ function BridalLookbook() {
       {/* BRIDES OF ALEXANDRA */}
       <section className="bridal-brides-section">
         <div className="bridal-section-heading">
-          <p className="bridal-eyebrow">THE PEOPLE BEHIND THE MOMENTS</p>
+          <p className="bridal-eyebrow">REAL BRIDES. REAL MOMENTS.</p>
           <h2>Brides of Alexandra</h2>
+          <p className="bridal-brides-intro">
+            Every bride has a vision for her special day. We love being
+            part of those moments, creating floral details that feel
+            personal, beautiful and true to her story.
+          </p>
         </div>
 
         <div className="bridal-brides-grid">
@@ -127,21 +136,17 @@ function BridalLookbook() {
             <button
               type="button"
               className={`bridal-bride-card bridal-bride-card-${index + 1}`}
-              key={bride.name}
+              key={index}
               onClick={() => setSelectedImage(bride)}
-              aria-label={`View ${bride.name}`}
+              aria-label={`View bridal photograph ${index + 1}`}
             >
               <div className="bridal-bride-image">
                 <img
                   src={bride.image}
-                  alt="Bride holding a bouquet by Alexandra's Floral"
+                  alt={bride.alt}
                   style={{ objectPosition: bride.position }}
                 />
               </div>
-
-              <span className="bridal-bride-caption">
-                {bride.name}
-              </span>
             </button>
           ))}
         </div>
@@ -199,7 +204,7 @@ function BridalLookbook() {
 
             <img
               src={selectedImage.image}
-              alt={selectedImage.name}
+              alt={selectedImage.alt || selectedImage.name}
             />
 
             <p>{selectedImage.name}</p>

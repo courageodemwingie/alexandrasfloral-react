@@ -75,12 +75,13 @@
   line-height: 1.5;
 }
 
+/* SECTION HEADINGS */
+
 .faq-section-heading {
   margin-bottom: 25px;
 }
 
 .faq-section-heading h2,
-.faq-video-copy h2,
 .faq-contact-section h2 {
   margin: 0;
   color: var(--faq-burgundy);
@@ -91,172 +92,12 @@
 }
 
 .faq-section-heading > p,
-.faq-video-copy > p,
 .faq-contact-section > div > p {
   max-width: 540px;
   margin: 10px 0 0;
   color: var(--faq-muted);
   font-size: 13px;
   line-height: 1.75;
-}
-
-/* VIDEO PLACEHOLDER */
-
-.faq-video-section {
-  display: grid;
-  grid-template-columns: 0.8fr 1.2fr;
-  align-items: center;
-  gap: 30px;
-  margin-bottom: 65px;
-  padding: 23px;
-  background: #f1e7e1;
-}
-
-.faq-video-copy h2 {
-  font-size: clamp(25px, 3vw, 32px);
-}
-
-.faq-video-placeholder {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 0;
-  aspect-ratio: 16 / 9;
-  overflow: hidden;
-  background:
-    radial-gradient(circle at 75% 25%, rgba(255,255,255,.5), transparent 35%),
-    linear-gradient(135deg, #dfc9bf, #c9a99d);
-}
-
-.faq-video-placeholder::before,
-.faq-video-placeholder::after {
-  position: absolute;
-  width: 130px;
-  height: 130px;
-  border: 1px solid rgba(104, 21, 45, 0.12);
-  border-radius: 50%;
-  content: '';
-}
-
-.faq-video-placeholder::after {
-  width: 190px;
-  height: 190px;
-}
-
-.faq-video-placeholder-content {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 9px;
-  text-align: center;
-}
-
-.faq-video-play {
-  display: grid;
-  width: 48px;
-  height: 48px;
-  place-items: center;
-  padding-left: 3px;
-  border-radius: 50%;
-  background: var(--faq-burgundy);
-  color: white;
-  font-size: 15px;
-}
-
-.faq-video-label {
-  color: var(--faq-burgundy);
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 1.8px;
-}
-
-.faq-video-placeholder-content p {
-  margin: 0;
-  color: #55403e;
-  font-size: 11px;
-}
-
-/* HOW TO ORDER */
-
-.faq-order-section {
-  margin-bottom: 70px;
-}
-
-.faq-order-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
-}
-
-.faq-order-card {
-  min-width: 0;
-  padding: 25px;
-  border: 1px solid var(--faq-border);
-  background: #fffdfa;
-}
-
-.faq-order-icon {
-  display: grid;
-  width: 43px;
-  height: 43px;
-  margin-bottom: 18px;
-  place-items: center;
-  background: var(--faq-blush);
-  color: var(--faq-burgundy);
-}
-
-.faq-order-icon svg {
-  width: 22px;
-  height: 22px;
-}
-
-.faq-order-card h3 {
-  margin: 0;
-  color: var(--faq-burgundy);
-  font-family: var(--font-heading, Georgia, serif);
-  font-size: 21px;
-  font-weight: 400;
-  line-height: 1.3;
-}
-
-.faq-order-intro {
-  min-height: 44px;
-  margin: 9px 0 20px;
-  color: var(--faq-muted);
-  font-size: 12px;
-  line-height: 1.7;
-}
-
-.faq-steps {
-  display: flex;
-  flex-direction: column;
-  gap: 15px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.faq-steps li {
-  display: grid;
-  grid-template-columns: 27px 1fr;
-  align-items: start;
-  gap: 10px;
-}
-
-.faq-steps li > span {
-  color: #a27c75;
-  font-family: Georgia, serif;
-  font-size: 12px;
-}
-
-.faq-steps li p {
-  margin: 0;
-  color: var(--faq-text);
-  font-size: 12px;
-  line-height: 1.7;
 }
 
 /* FAQ ACCORDION */
@@ -321,7 +162,7 @@
   color: white;
 }
 
-/* Smooth accordion expansion */
+/* SMOOTH ACCORDION EXPANSION */
 
 .faq-category-panel {
   display: grid;
@@ -391,6 +232,8 @@
   color: #f0dedf;
 }
 
+/* WHATSAPP BUTTON */
+
 .faq-contact-button {
   display: inline-flex;
   min-height: 48px;
@@ -412,17 +255,67 @@
   background: white;
 }
 
-.faq-contact-button svg {
+.faq-contact-button .faq-whatsapp-icon {
+  display: block;
   width: 19px;
   height: 19px;
+  flex: 0 0 19px;
 }
 
+.faq-contact-button .faq-contact-arrow {
+  display: block;
+  width: 15px;
+  height: 15px;
+  flex: 0 0 15px;
+  margin-left: 4px;
+}
+
+/* EMAIL LINK */
+
 .faq-email-link {
-  margin-top: 16px;
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 17px;
   color: #f0dedf;
-  font-size: 11px;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.7;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.faq-email-link strong {
+  color: #fff;
+  font-weight: 600;
   text-decoration: underline;
+  text-decoration-color: rgba(255, 255, 255, 0.65);
   text-underline-offset: 4px;
+}
+
+.faq-email-link .faq-contact-arrow {
+  display: block;
+  width: 13px;
+  height: 13px;
+  flex: 0 0 13px;
+  margin-left: 2px;
+}
+
+.faq-email-link:hover {
+  color: #e8c7bb;
+}
+
+.faq-email-link:hover strong {
+  text-decoration-color: #fff;
+}
+
+/* KEYBOARD ACCESSIBILITY */
+
+.faq-page a:focus-visible,
+.faq-page button:focus-visible {
+  outline: 2px solid #b98b91;
+  outline-offset: 4px;
 }
 
 /* TABLET */
@@ -430,25 +323,6 @@
 @media (max-width: 760px) {
   .faq-content {
     width: min(100% - 40px, 620px);
-  }
-
-  .faq-video-section {
-    grid-template-columns: 1fr;
-    gap: 18px;
-    padding: 20px;
-    margin-bottom: 55px;
-  }
-
-  .faq-video-copy h2 {
-    font-size: 27px;
-  }
-
-  .faq-order-card {
-    padding: 20px;
-  }
-
-  .faq-order-intro {
-    min-height: 60px;
   }
 }
 
@@ -474,28 +348,6 @@
     padding-bottom: 48px;
   }
 
-  .faq-video-section {
-    gap: 16px;
-    margin-bottom: 48px;
-    padding: 17px;
-  }
-
-  .faq-video-copy h2 {
-    font-size: 25px;
-  }
-
-  .faq-video-copy > p {
-    font-size: 12px;
-  }
-
-  .faq-video-placeholder {
-    aspect-ratio: 16 / 9;
-  }
-
-  .faq-order-section {
-    margin-bottom: 52px;
-  }
-
   .faq-section-heading {
     margin-bottom: 20px;
   }
@@ -505,32 +357,6 @@
   }
 
   .faq-section-heading > p {
-    font-size: 12px;
-  }
-
-  .faq-order-grid {
-    grid-template-columns: 1fr;
-    gap: 14px;
-  }
-
-  .faq-order-card {
-    padding: 20px;
-  }
-
-  .faq-order-card h3 {
-    font-size: 20px;
-  }
-
-  .faq-order-intro {
-    min-height: 0;
-    margin-bottom: 19px;
-  }
-
-  .faq-steps {
-    gap: 13px;
-  }
-
-  .faq-steps li p {
     font-size: 12px;
   }
 
@@ -576,10 +402,19 @@
   .faq-contact-button {
     width: 100%;
     margin-top: 20px;
+    gap: 10px;
+    padding: 12px 14px;
+    font-size: 12px;
+  }
+
+  .faq-email-link {
+    max-width: 100%;
+    gap: 5px;
+    font-size: 11px;
   }
 }
 
-/* ACCESSIBILITY */
+/* REDUCED MOTION */
 
 @media (prefers-reduced-motion: reduce) {
   .faq-page *,
