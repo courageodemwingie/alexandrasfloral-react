@@ -424,3 +424,43 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* CONSISTENT ICON RENDERING ACROSS BROWSERS */
+
+.faq-page .faq-contact-arrow,
+.faq-page .faq-whatsapp-icon {
+  display: block;
+  flex-shrink: 0;
+  overflow: visible;
+  shape-rendering: geometricPrecision;
+  -webkit-transform: translateZ(0);
+  transform: translateZ(0);
+}
+
+.faq-page .faq-contact-arrow {
+  width: 15px;
+  height: 15px;
+  min-width: 15px;
+}
+
+.faq-page .faq-whatsapp-icon {
+  width: 19px;
+  height: 19px;
+  min-width: 19px;
+}
+
+/* Prevent iPhone Safari from applying native button styling */
+
+.faq-page .faq-category-trigger {
+  -webkit-appearance: none;
+  appearance: none;
+  border-radius: 0;
+  -webkit-text-size-adjust: 100%;
+}
+
+.faq-page .faq-contact-button,
+.faq-page .faq-email-link {
+  -webkit-appearance: none;
+  appearance: none;
+  -webkit-text-size-adjust: 100%;
+}
