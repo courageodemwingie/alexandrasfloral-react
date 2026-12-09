@@ -178,9 +178,6 @@ function FAQ() {
         {/* FAQ ACCORDION */}
         <section className="faq-questions-section">
           <div className="faq-section-heading">
-            <p>
-              Browse the categories below to find the information you need.
-            </p>
           </div>
 
           <div className="faq-accordion">
