@@ -79,9 +79,15 @@ function ProductDetails() {
     )
   }, [variations, searchParams])
 
-  const categoryName = product?.category_name
-  const categorySlug = product?.category_slug
-  const whatsappNumber = getWhatsAppNumber(categoryName)
+ const categoryName = product?.category_name
+const categorySlug = product?.category_slug
+const whatsappNumber = getWhatsAppNumber(categoryName)
+
+const showFlowerAvailabilityNotice = [
+  'bouquets',
+  'wreaths',
+  'flower-arrangements',
+].includes(categorySlug?.trim().toLowerCase())
 
   const hasVariablePricing =
     product?.has_variable_pricing === true
@@ -322,7 +328,18 @@ function ProductDetails() {
               {product.description}
             </p>
           )}
-
+{showFlowerAvailabilityNotice && (
+  <div className="flower-availability-notice">
+    <strong>Please note</strong>
+    <p>
+      Flower availability may vary due to seasonality and supply.
+      If a particular bloom is unavailable, we will substitute it
+      with the closest suitable flower on a like-for-like basis,
+      keeping the arrangement as close as possible to its original
+      size, colour palette and overall look and feel.
+    </p>
+  </div>
+)}
           {selectedVariation && (
             <div className="product-details-selected-variation">
               <span>Selected option</span>

@@ -34,26 +34,28 @@ const faqCategories = [
       },
     ],
   },
-  {
-    title: 'Products & Customisation',
-    questions: [
-      {
-        question: 'Can I request a customised bouquet?',
-        answer:
-          'Yes, you can. Contact us on WhatsApp to discuss the arrangement you have in mind. You can also share inspiration photos to help us understand your preferred style and design.',
-      },
-      {
-        question: 'What happens if a particular flower is unavailable?',
-        answer:
-          'Please contact us on WhatsApp to discuss available alternatives. Our team will help you explore other options.',
-      },
-      {
-        question: 'Can I include a personalised message with my order?',
-        answer:
-          'Yes. You can include a personal message or short note with your order. Simply let our team know when placing your order.',
-      },
-    ],
-  },
+  
+{
+  title: 'Products & Customisation',
+  questions: [
+    {
+      question: 'Can I request a customised bouquet?',
+      answer:
+        'Yes, you can. Contact us on WhatsApp to discuss the arrangement you have in mind. You can also share inspiration photos to help us understand your preferred style and design.',
+    },
+    {
+      question: 'What happens if a particular flower is unavailable?',
+      answer:
+        'Flower availability may vary due to seasonality and supply. If a particular bloom is unavailable, we will substitute it with the closest suitable flower on a like-for-like basis, keeping the arrangement as close as possible to its original size, colour palette and overall look and feel.',
+    },
+    {
+      question: 'Can I include a personalised message with my order?',
+      answer:
+        'Yes. You can include a personal message or short note with your order. Simply let us know when placing your order.',
+    },
+  ],
+},
+
   {
     title: 'Payments',
     questions: [
@@ -70,7 +72,7 @@ const faqCategories = [
       {
         question: 'Is MTN Mobile Money available?',
         answer:
-          'Yes. MTN Mobile Money is available to customers in Ghana only. Contact us on WhatsApp for payment instructions.',
+          'Yes. MTN Mobile Money is available to customers in Ghana only. Contact us for payment instructions.',
       },
       {
         question: 'How do I confirm that my payment has been received?',
@@ -95,7 +97,7 @@ const faqCategories = [
       {
         question: 'Can I schedule a delivery for a particular date?',
         answer:
-          'Yes, you can. Please share your preferred delivery date with us, and our team will help confirm availability.',
+          'Yes, you can. Please share your preferred delivery date with us, and we will confirm availability.',
       },
       {
         question: 'How long does delivery take?',
@@ -115,22 +117,22 @@ const faqCategories = [
       {
         question: 'Do you provide bridal bouquets?',
         answer:
-          'Yes. Alexandra’s Floral offers bridal bouquet arrangements. Visit our Bridal Lookbook for inspiration and contact us to discuss your arrangement.',
+          'Yes, we do.  Visit our Bridal Lookbook for inspiration and contact us for consultation.',
       },
       {
         question: 'Can I order flowers for weddings and events?',
         answer:
-          'Yes, you can. Contact us to discuss the flowers and arrangements you need for your wedding or special event.',
+          'Yes, you can. Let us know the  arrangements you need for your wedding or special event.',
       },
       {
         question: 'Can I request customised wedding flowers?',
         answer:
-          'Yes. Tell us about your wedding, preferred floral style and requirements on WhatsApp so our team can discuss your enquiry with you.',
+          'Yes. Tell us about your wedding color theme, preferred floral style and requirements ',
       },
       {
         question: 'How far in advance should I book wedding flowers?',
         answer:
-          'We recommend contacting us as early as possible to discuss your wedding date and floral requirements. Our team can advise on availability.',
+          'We recommend contacting us as early as possible to discuss your wedding date and floral requirements. so we can advise on availability.',
       },
     ],
   },

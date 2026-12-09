@@ -26,6 +26,26 @@ function Cart() {
     updateQuantity,
   } = useCart()
 
+  const showFlowerAvailabilityNotice = cartItems.some((item) => {
+    const categorySlug = (item.product.category_slug || '')
+      .trim()
+      .toLowerCase()
+
+    const categoryName = (item.product.category_name || '')
+      .trim()
+      .toLowerCase()
+
+    return [
+      'bouquets',
+      'wreaths',
+      'flower-arrangements',
+    ].includes(categorySlug) || [
+      'bouquets',
+      'wreaths',
+      'flower arrangements',
+    ].includes(categoryName)
+  })
+
   if (cartItems.length === 0) {
     return (
       <main className="cart-page">
@@ -49,6 +69,19 @@ function Cart() {
             {cartCount} {cartCount === 1 ? 'item' : 'items'} in your cart
           </p>
         </div>
+
+        {showFlowerAvailabilityNotice && (
+          <div className="cart-flower-availability-notice">
+            <strong>Please note</strong>
+            <p>
+              Flower availability may vary due to seasonality and supply.
+              If a particular bloom is unavailable, we will substitute it
+              with the closest suitable flower on a like-for-like basis,
+              keeping the arrangement as close as possible to its original
+              size, colour palette and overall look and feel.
+            </p>
+          </div>
+        )}
 
         <div className="cart-layout">
           <section className="cart-items">
