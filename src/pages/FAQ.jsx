@@ -10,7 +10,7 @@ const whatsappLink = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent
 
 const faqCategories = [
   {
-    title: 'Ordering & WhatsApp',
+    title: 'Ordering',
     questions: [
       {
         question: 'How do I place an order?',
@@ -82,7 +82,7 @@ const faqCategories = [
     ],
   },
   {
-    title: 'Delivery & Collection',
+    title: 'Delivery',
     questions: [
       {
         question: 'Where does Alexandra’s Floral deliver?',
