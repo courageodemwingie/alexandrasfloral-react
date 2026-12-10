@@ -59,8 +59,8 @@ function Contact() {
 
           <p>
             Whether you have a question, need assistance
-            with your order, or just want to say hello —
-            we’re here for you.
+            with your order.
+            We are here for you.
           </p>
         </div>
 
@@ -112,7 +112,7 @@ function Contact() {
           <p>
             Send us a message and
             <br />
-            we’ll get back to you.
+            we will get back to you.
           </p>
 
           <a
@@ -141,7 +141,7 @@ function Contact() {
 
         <div className="contact-closing-content">
           <h2>Let’s create something beautiful together.</h2>
-          <p>We look forward to connecting with you.</p>
+          <p>We look forward to making your floral dreams come through.</p>
         </div>
 
         <div className="contact-heart-decoration" aria-hidden="true">

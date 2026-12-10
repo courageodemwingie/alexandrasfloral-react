@@ -274,9 +274,8 @@
   }
 
   .customer-love-heading h2 {
-    font-size: clamp(39px, 10vw, 52px);
-  }
-
+  font-size: clamp(28px, 6vw, 36px);
+}
   .customer-love-gallery {
     display: flex;
     flex-direction: column;

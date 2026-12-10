@@ -1,159 +1,100 @@
 
-import { Link } from 'react-router-dom'
 import '../styles/about.css'
 
+import mainFloralImage from '../assets/floral box arrangement.webp'
+import handFloralImage from '../assets/small floral box arrangement.webp'
+import wrappedArrangementImage from '../assets/box arrangement with white wrap.webp'
+import flowerStorageImage from '../assets/floral bucket storage.webp'
+
 const floralImages = {
-  hero: 'https://images.unsplash.com/photo-1523693916903-027d144a2b7d?auto=format&fit=crop&w=1200&q=85',
-
-  bouquet:
-    'https://static1.squarespace.com/static/65a98c8827344649d8046b2f/65b853f2444ba3568c2cb87e/65b85690444ba3568c2d4209/1706579600945/Ubloom_044-600W.jpg?format=original',
-
-  arrangement:
-    'https://www.flowersforeveryone.com.au/cdn/shop/files/N103949_FFE_Dural_Location_010_2048x.jpg?v=1763077911',
-
-  colourful:
-    'https://images.unsplash.com/photo-1677768062220-32f1658715c4?auto=format&fit=crop&w=1000&q=85',
+  main: mainFloralImage,
+  hand: handFloralImage,
+  lowerLeft: wrappedArrangementImage,
+  lowerRight: flowerStorageImage,
 }
 
 function About() {
   return (
     <main className="about-page">
+      <section className="about-section">
+        <div className="about-container">
+          <div className="about-editorial">
 
-      {/* HERO SECTION */}
-      <section className="about-hero">
-        <div className="about-hero-copy">
-          <span className="about-eyebrow">WHY WE EXIST</span>
+            {/* INTRO */}
+            <div className="about-intro-block">
+              <p className="about-eyebrow">WHY WE EXIST</p>
 
-          <h1>Flowers should feel like part of life.</h1>
+              <h2>Flowers should feel like part of life.</h2>
 
-          <p>
-            We believe flowers should be more than something
-            you give on special occasions. They can be a simple
-            way to show someone you care, brighten an ordinary
-            day or make a meaningful moment even more memorable.
-          </p>
+              <p className="about-intro">
+                We want flowers to be something you can give without
+                waiting for the perfect occasion.
+              </p>
 
-          <Link to="/shop" className="about-text-link">
-            EXPLORE OUR COLLECTION <span>↗</span>
-          </Link>
-        </div>
+              <p className="about-description">
+                Beautiful flowers shouldn't mean spending a fortune.
+                We believe there should be room for a little luxury at
+                every price point.
+              </p>
+            </div>
 
-        <div className="about-hero-image">
-          <img
-            src={floralImages.hero}
-            alt="A beautiful arrangement of pink and white roses"
-            loading="eager"
-            fetchPriority="high"
-            decoding="async"
-          />
+            {/* MAIN IMAGE */}
+            <div className="about-main-image">
+              <img
+                src={floralImages.main}
+                alt="Floral box arrangement by Alexandra's Floral"
+                loading="eager"
+              />
+            </div>
 
-          <span className="about-image-caption">
-            A little beauty, for every day.
-          </span>
-        </div>
-      </section>
+            {/* SECONDARY STORY */}
+            <div className="about-story-block">
+              <p className="about-eyebrow">FOR EVERY MOMENT</p>
 
-      {/* OUR BELIEF */}
-      <section className="about-belief">
-        <div className="about-belief-copy">
-          <span className="about-eyebrow">FOR EVERY MOMENT</span>
+              <h3>Not every bouquet needs a big occasion.</h3>
 
-          <h2>Not every bouquet needs a big occasion.</h2>
+              <p>
+                A birthday. A thank-you. An apology. Or simply,
+                "I saw this and thought of you."
+              </p>
+            </div>
 
-          <p>
-            Sometimes, the most memorable gestures are the
-            unexpected ones. A birthday, a celebration, a
-            thank-you, an apology, or simply three words:
-          </p>
+            {/* HAND-HELD IMAGE */}
+            <div className="about-hand-image">
+              <img
+                src={floralImages.hand}
+                alt="A hand holding a floral box arrangement from Alexandra's Floral"
+                loading="lazy"
+              />
+            </div>
 
-          <blockquote>
-            “I saw this and thought of you.”
-          </blockquote>
-        </div>
+            {/* LOWER IMAGE PAIR */}
+            <div className="about-image-pair">
+              <div className="about-small-image">
+                <img
+                  src={floralImages.lowerLeft}
+                  alt="Floral and fruit arrangement by Alexandra's Floral"
+                  loading="lazy"
+                />
+              </div>
 
-        <div className="about-belief-image">
-          <img
-            src={floralImages.bouquet}
-            alt="A colourful pink and lilac floral bouquet"
-            loading="lazy"
-            decoding="async"
-          />
-        </div>
-      </section>
+              <div className="about-small-image">
+                <img
+                  src={floralImages.lowerRight}
+                  alt="Fresh flowers arranged in buckets at Alexandra's Floral"
+                  loading="lazy"
+                />
+              </div>
+            </div>
 
-      {/* OUR APPROACH */}
-      <section className="about-approach">
-        <div className="about-approach-heading">
-          <span className="about-eyebrow">
-            A LITTLE THOUGHT GOES A LONG WAY
-          </span>
+            {/* BRAND STATEMENT */}
+            <div className="about-statement">
+              <p>Beautiful flowers shouldn't feel out of reach.</p>
+            </div>
 
-          <h2>Beautifully considered. Thoughtfully arranged.</h2>
-
-          <p>
-            We believe that the beauty of flowers lies in the
-            details. From the colours and textures to the
-            finishing touches, every arrangement is an
-            opportunity to make someone feel remembered.
-          </p>
-        </div>
-
-        <div className="about-image-gallery">
-          <figure className="about-gallery-large">
-            <img
-              src={floralImages.arrangement}
-              alt="An elegant arrangement of fresh flowers"
-              loading="lazy"
-              decoding="async"
-            />
-
-            <figcaption>Beauty in every detail.</figcaption>
-          </figure>
-
-          <figure className="about-gallery-small">
-            <img
-              src={floralImages.colourful}
-              alt="A soft pink and white floral bouquet"
-              loading="lazy"
-              decoding="async"
-            />
-
-            <figcaption>Flowers for every expression.</figcaption>
-          </figure>
+          </div>
         </div>
       </section>
-
-      {/* OUR PROMISE */}
-      <section className="about-promise">
-        <span className="about-eyebrow">
-          THE ALEXANDRA'S FLORAL EXPERIENCE
-        </span>
-
-        <h2>Beautiful flowers shouldn't feel out of reach.</h2>
-
-        <p>
-          Whether you're choosing a bouquet for someone special,
-          adding life to your space or marking a moment worth
-          remembering, we're here to help you find something
-          beautiful.
-        </p>
-      </section>
-
-      {/* FINAL CALL TO ACTION */}
-      <section className="about-cta">
-        <div>
-          <span className="about-eyebrow">
-            SOMETHING BEAUTIFUL AWAITS
-          </span>
-
-          <h2>There's always a reason to send flowers.</h2>
-        </div>
-
-        <Link to="/shop" className="about-cta-button">
-          FIND YOUR FLOWERS <span>↗</span>
-        </Link>
-      </section>
-
     </main>
   )
 }

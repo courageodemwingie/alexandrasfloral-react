@@ -320,17 +320,15 @@
   }
 
   .contact-hero-image {
-    min-height: 205px;
-    background-position: center 45%;
-  }
-
+  min-height: 110px;
+  background-position: center 45%;
+}
   .contact-options {
-    width: calc(100% - 36px);
-    grid-template-columns: 1fr;
-    margin: 25px auto;
-    gap: 14px;
-  }
-
+  width: calc(100% - 36px);
+  grid-template-columns: 1fr;
+  margin: 14px auto 25px;
+  gap: 14px;
+}
   .contact-card {
     padding: 23px 18px;
     border-radius: 13px;

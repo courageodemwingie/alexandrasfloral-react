@@ -164,11 +164,11 @@ function CustomerLove() {
     >
       <div className="customer-love-heading">
         <span className="customer-love-eyebrow">
-          A LITTLE LOVE FROM OUR CUSTOMERS
+          FROM OUR CUSTOMERS
         </span>
 
         <h2 id="customer-love-heading">
-          Some messages are worth keeping.
+          The moments that make it all worthwhile.
         </h2>
       </div>
 
@@ -225,8 +225,12 @@ function FeaturedJournal() {
         if (!isMounted) return
 
         const featured = (data || [])
-          .filter(article => article.featured)
-          .slice(0, 2)
+  .filter(article => article.featured)
+  .sort(
+    (a, b) =>
+      new Date(b.publishedAt) - new Date(a.publishedAt)
+  )
+  .slice(0, 2)
 
         setArticles(featured)
       } catch (error) {
@@ -255,7 +259,7 @@ function FeaturedJournal() {
       <div className="home-journal-container">
         <header className="home-journal-heading">
           <span className="home-journal-eyebrow">
-            A LITTLE INSPIRATION
+           LATEST ARTICLES
           </span>
 
           <h2 id="home-journal-heading">

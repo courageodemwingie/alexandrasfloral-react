@@ -1,8 +1,6 @@
-import { useEffect, useState } from 'react'
+
 import { Link } from 'react-router-dom'
-import JournalArticleCard from '../components/journal/JournalArticleCard.jsx'
 import {
-  getJournalArticles,
   journalCategories,
 } from '../data/journal.js'
 import beyondTheRoseImage from '../assets/beyond-the-rose.webp'
@@ -18,29 +16,6 @@ const categoryImages = {
 }
 
 export default function Journal() {
-  const [articles, setArticles] = useState([])
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState('')
-
-  useEffect(() => {
-    let active = true
-
-    getJournalArticles()
-      .then(data => {
-        if (active) setArticles(data || [])
-      })
-      .catch(() => {
-        if (active) setError('We could not load the journal at the moment.')
-      })
-      .finally(() => {
-        if (active) setLoading(false)
-      })
-
-    return () => {
-      active = false
-    }
-  }, [])
-
   return (
     <main className="journal-page">
       <section
@@ -59,7 +34,7 @@ export default function Journal() {
         <div className="journal-container">
           <header className="journal-section-heading">
             <span className="journal-eyebrow">Check out the Categories</span>
-      
+
             <p>
               Three editorial collections, each with a unique take on
               flowers, life and meaningful moments.
@@ -100,45 +75,6 @@ export default function Journal() {
               )
             })}
           </div>
-        </div>
-      </section>
-
-      <section className="journal-latest-section">
-        <div className="journal-container">
-          <div className="journal-latest-heading">
-            <div>
-              <span className="journal-eyebrow">Latest Articles</span>
-              <h2>From Our Journal</h2>
-            </div>
-            <span className="journal-latest-note">
-              Discover something new
-            </span>
-          </div>
-
-          {loading && (
-            <p className="journal-status">Loading articles...</p>
-          )}
-
-          {error && (
-            <p className="journal-status journal-error">{error}</p>
-          )}
-
-          {!loading && !error && articles.length > 0 && (
-            <div className="journal-articles-grid">
-              {articles.slice(0, 6).map(article => (
-                <JournalArticleCard
-                  article={article}
-                  key={article._id}
-                />
-              ))}
-            </div>
-          )}
-
-          {!loading && !error && articles.length === 0 && (
-            <p className="journal-status">
-              New stories are on their way. Please check back soon.
-            </p>
-          )}
         </div>
       </section>
     </main>
