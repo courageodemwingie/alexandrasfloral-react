@@ -89,18 +89,14 @@ function ProductCard({ product, badgeLabel }) {
           </div>
         )}
 
-        {badgeLabel ? (
+        {badgeLabel && (
           <span className="product-featured-label product-top-pick-label">
             <span className="product-top-pick-icon" aria-hidden="true">
               ✿
             </span>
             <span>{badgeLabel}</span>
           </span>
-        ) : product.featured ? (
-          <span className="product-featured-label">
-            Featured
-          </span>
-        ) : null}
+        )}
       </Link>
 
       <div className="product-card-info">

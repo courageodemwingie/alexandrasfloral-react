@@ -2,11 +2,21 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import JournalArticleCard from '../components/journal/JournalArticleCard.jsx'
+
+import beyondTheRoseImage from '../assets/beyond-the-rose.webp'
+import floralMusingImage from '../assets/floral-musing.webp'
+import bridesOfAlexandraImage from '../assets/brides-of-alexandra.webp'
+
 import {
   getJournalArticles,
   getJournalCategory,
-  getJournalImage,
 } from '../data/journal.js'
+
+const categoryImages = {
+  'beyond-the-rose': beyondTheRoseImage,
+  'floral-musings': floralMusingImage,
+  'brides-of-alexandra': bridesOfAlexandraImage,
+}
 
 export default function JournalCategory() {
   const { categorySlug } = useParams()
@@ -55,19 +65,15 @@ export default function JournalCategory() {
     )
   }
 
-  const heroImage = getJournalImage(articles[0]?.coverImage, 1600)
+  const heroImage = categoryImages[categorySlug]
 
   return (
     <main className="journal-page">
       <section
         className="journal-category-hero"
-        style={
-          heroImage
-            ? {
-                backgroundImage: `linear-gradient(90deg, rgba(247,242,239,.96), rgba(247,242,239,.68) 55%, rgba(247,242,239,.08)), url("${heroImage}")`,
-              }
-            : undefined
-        }
+        style={{
+          backgroundImage: `linear-gradient(90deg, rgba(247,242,239,.96), rgba(247,242,239,.68) 55%, rgba(247,242,239,.08)), url("${heroImage}")`,
+        }}
       >
         <div className="journal-container">
           <Link to="/journal" className="journal-back-link">
@@ -86,6 +92,7 @@ export default function JournalCategory() {
               <span className="journal-eyebrow">Explore the collection</span>
               <h2>Stories and inspiration</h2>
             </div>
+
             <span className="journal-latest-note">
               {articles.length} {articles.length === 1 ? 'story' : 'stories'}
             </span>
