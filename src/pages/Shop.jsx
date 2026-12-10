@@ -71,6 +71,50 @@ function Shop() {
 
   return (
     <main className="shop-page">
+      <aside
+        className="shop-flower-availability-notice"
+        role="note"
+        aria-label="Important note about flower availability"
+      >
+        <div className="shop-flower-notice-heading">
+          <svg
+            className="shop-flower-notice-icon"
+            xmlns="http://www.w3.org/2000/svg"
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <circle
+              cx="12"
+              cy="12"
+              r="9.5"
+              stroke="currentColor"
+              strokeWidth="1.5"
+            />
+            <path
+              d="M12 7.5V12.5"
+              stroke="currentColor"
+              strokeWidth="1.7"
+              strokeLinecap="round"
+            />
+            <circle cx="12" cy="16" r="1" fill="currentColor" />
+          </svg>
+
+          <strong>PLEASE NOTE</strong>
+        </div>
+
+        <p>
+          Flower availability may vary due to seasonality and supply.
+          If a particular bloom is unavailable, we will substitute it
+          with the closest suitable flower on a like-for-like basis,
+          keeping the arrangement as close as possible to its original
+          size, colour palette and overall look and feel.
+        </p>
+      </aside>
+
       <section className="shop-controls">
         <div className="shop-search">
           <span aria-hidden="true">⌕</span>
