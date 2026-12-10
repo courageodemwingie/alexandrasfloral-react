@@ -1,6 +1,18 @@
 
-import { lazy, Suspense, useEffect, useRef } from "react";
-import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
+import {
+  lazy,
+  Suspense,
+  useEffect,
+  useLayoutEffect,
+  useRef
+} from "react";
+
+import {
+  BrowserRouter,
+  Routes,
+  Route,
+  useLocation
+} from "react-router-dom";
 
 import AnnouncementBar from "./components/AnnouncementBar.jsx";
 import Header from "./components/Header.jsx";
@@ -77,11 +89,16 @@ function AppLayout() {
   const location = useLocation();
   const lastTrackedPage = useRef("");
 
-  // Track public page navigation
-  useEffect(() => {
+  // Exclude the entire admin area from GA4
+  useLayoutEffect(() => {
     const isAdminPage = location.pathname.startsWith("/admin");
 
-    if (isAdminPage) return;
+    window["ga-disable-G-1HNGR1PN7D"] = isAdminPage;
+
+    if (isAdminPage) {
+      lastTrackedPage.current = "";
+      return;
+    }
 
     const pageKey = `${location.pathname}${location.search}${location.hash}`;
 
@@ -94,7 +111,7 @@ function AppLayout() {
       window.gtag("event", "page_view", {
         page_path: pageKey,
         page_title: document.title,
-        page_location: window.location.href,
+        page_location: window.location.href
       });
     }
 
@@ -107,7 +124,11 @@ function AppLayout() {
     if (window.ttq && typeof window.ttq.page === "function") {
       window.ttq.page();
     }
-  }, [location.pathname, location.search, location.hash]);
+  }, [
+    location.pathname,
+    location.search,
+    location.hash
+  ]);
 
   const isCheckoutPage = location.pathname === "/checkout";
   const isAdminPage = location.pathname.startsWith("/admin");

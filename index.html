@@ -7,6 +7,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Alexandra's Floral | Beautiful Flowers & Floral Arrangements</title>
 
+    <!-- GA4: Disable tracking immediately on admin routes -->
+    <script>
+      window["ga-disable-G-1HNGR1PN7D"] =
+        window.location.pathname.startsWith("/admin");
+    </script>
+
     <!-- Google Analytics 4 -->
     <script
       async
@@ -158,7 +164,6 @@
     <script>
       (() => {
         let footerVisible = false;
-        let lastButton = null;
 
         function findPulseButton() {
           const elements = document.querySelectorAll('body *');
@@ -189,8 +194,6 @@
           const button = findPulseButton();
 
           if (!button) return;
-
-          lastButton = button;
 
           const isMobile = window.matchMedia(
             '(max-width: 600px)'
