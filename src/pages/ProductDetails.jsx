@@ -1,6 +1,10 @@
-import { useEffect, useMemo, useState } from "react";
+
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
-import { getPublicProduct, getProductImageUrl } from "../services/api.js";
+import {
+  getPublicProduct,
+  getProductImageUrl,
+} from "../services/api.js";
 import { useCart } from "../context/CartContext.jsx";
 import "./ProductDetails.css";
 
@@ -26,6 +30,9 @@ function ProductDetails() {
   const [quantity, setQuantity] = useState(1);
   const [addedToCart, setAddedToCart] = useState(false);
 
+  const lastViewedItem = useRef("");
+
+  // Load product
   useEffect(() => {
     let isMounted = true;
 
@@ -68,14 +75,14 @@ function ProductDetails() {
 
     if (!variationId) return null;
 
-    return variations.find((variation) => variation.id === variationId) || null;
+    return (
+      variations.find((variation) => variation.id === variationId) || null
+    );
   }, [variations, searchParams]);
 
   const categoryName = product?.category_name;
   const categorySlug = product?.category_slug;
   const whatsappNumber = getWhatsAppNumber(categoryName);
-
-
 
   const hasVariablePricing = product?.has_variable_pricing === true;
 
@@ -90,7 +97,8 @@ function ProductDetails() {
   const mainProductImageKey =
     product?.main_image_key || variations[0]?.image_key;
 
-  const selectedImageKey = selectedVariation?.image_key || mainProductImageKey;
+  const selectedImageKey =
+    selectedVariation?.image_key || mainProductImageKey;
 
   const selectedImageUrl = getProductImageUrl(selectedImageKey);
 
@@ -101,16 +109,50 @@ function ProductDetails() {
       maximumFractionDigits: 0,
     }).format(Number(price) || 0);
 
+  // Select the main product.
   function selectMainProduct() {
     setSearchParams({}, { replace: true });
     setAddedToCart(false);
   }
 
+  // Track product views, including selected variations.
+  useEffect(() => {
+    if (!product || typeof window.gtag !== "function") return;
+
+    const viewKey = `${product.id}-${selectedVariation?.id || "main"}`;
+
+    if (lastViewedItem.current === viewKey) return;
+
+    lastViewedItem.current = viewKey;
+
+    const item = {
+      item_id: String(product.id),
+      item_name: product.name,
+      item_category: categoryName || undefined,
+      item_variant: selectedVariation?.name || undefined,
+      price: selectedPrice > 0 ? selectedPrice : undefined,
+      quantity: 1,
+    };
+
+    const eventData = {
+      items: [item],
+    };
+
+    if (selectedPrice > 0) {
+      eventData.currency = "NGN";
+      eventData.value = selectedPrice;
+    }
+
+    window.gtag("event", "view_item", eventData);
+  }, [product, selectedVariation, selectedPrice, categoryName]);
+
+  // Select a product variation.
   function selectVariation(variation) {
     setSearchParams({ variation: variation.id }, { replace: true });
     setAddedToCart(false);
   }
 
+  // Add product to cart and track the event in GA4.
   function handleAddToCart() {
     if (!product) return;
 
@@ -125,9 +167,28 @@ function ProductDetails() {
       selectedVariation?.id || null,
     );
 
+    // GA4 Add to Cart tracking.
+    if (typeof window.gtag === "function") {
+      const item = {
+        item_id: String(product.id),
+        item_name: product.name,
+        item_category: categoryName || undefined,
+        item_variant: selectedVariation?.name || undefined,
+        price: selectedPrice,
+        quantity,
+      };
+
+      window.gtag("event", "add_to_cart", {
+        currency: "NGN",
+        value: selectedPrice * quantity,
+        items: [item],
+      });
+    }
+
     setAddedToCart(true);
   }
 
+  // Generate WhatsApp ordering link.
   function createWhatsAppUrl() {
     if (!product) return "#";
 
@@ -155,6 +216,7 @@ function ProductDetails() {
     return `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
   }
 
+  // Loading state.
   if (isLoading) {
     return (
       <main className="product-details-page">
@@ -165,6 +227,7 @@ function ProductDetails() {
     );
   }
 
+  // Error state.
   if (error) {
     return (
       <main className="product-details-page">
@@ -180,6 +243,7 @@ function ProductDetails() {
     );
   }
 
+  // Product not found.
   if (!product) {
     return (
       <main className="product-details-page">
@@ -257,7 +321,8 @@ function ProductDetails() {
                 variation.image_key || product.main_image_key,
               );
 
-              const isSelected = selectedVariation?.id === variation.id;
+              const isSelected =
+                selectedVariation?.id === variation.id;
 
               return (
                 <button
@@ -290,12 +355,16 @@ function ProductDetails() {
 
           <h1>{product.name}</h1>
 
-          <p className="product-details-price">{formatPrice(selectedPrice)}</p>
+          <p className="product-details-price">
+            {formatPrice(selectedPrice)}
+          </p>
 
           {product.description && (
-            <p className="product-details-description">{product.description}</p>
+            <p className="product-details-description">
+              {product.description}
+            </p>
           )}
-         
+
           {selectedVariation && (
             <div className="product-details-selected-variation">
               <span>Selected option</span>
@@ -349,24 +418,23 @@ function ProductDetails() {
               target="_blank"
               rel="noopener noreferrer"
             >
-              
-<svg
-  aria-hidden="true"
-  className="product-details-whatsapp-arrow"
-  viewBox="0 0 20 20"
-  width="17"
-  height="17"
-  fill="none"
-  xmlns="http://www.w3.org/2000/svg"
->
-  <path
-    d="M5 15L15 5M6 5H15V14"
-    stroke="currentColor"
-    strokeWidth="1.8"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-  />
-</svg>
+              <svg
+                aria-hidden="true"
+                className="product-details-whatsapp-arrow"
+                viewBox="0 0 20 20"
+                width="17"
+                height="17"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M5 15L15 5M6 5H15V14"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
 
               Order on WhatsApp
             </a>

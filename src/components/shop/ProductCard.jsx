@@ -1,9 +1,11 @@
 
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { getProductImageUrl } from '../../services/api.js'
 import './ProductCard.css'
 
 function ProductCard({ product, badgeLabel }) {
+  const location = useLocation()
+
   const variations = product.variations || []
   const firstVariation = variations[0]
   const hasVariablePricing = product.has_variable_pricing === true
@@ -47,11 +49,33 @@ function ProductCard({ product, badgeLabel }) {
 
   const mainImageUrl = getProductImageUrl(mainImageKey)
 
+  function trackProductSelection() {
+    if (typeof window.gtag !== 'function') return
+
+    const item = {
+      item_id: String(product.id),
+      item_name: product.name,
+      item_category: product.category_name || undefined,
+      price: hasBasePrice ? basePrice : undefined,
+      quantity: 1,
+    }
+
+    const itemListName = location.pathname.startsWith('/shop/')
+      ? 'Category collection'
+      : 'All products'
+
+    window.gtag('event', 'select_item', {
+      item_list_name: itemListName,
+      items: [item],
+    })
+  }
+
   return (
     <article className="product-card">
       <Link
         to={`/product/${product.slug}`}
         className="product-card-image"
+        onClick={trackProductSelection}
       >
         {mainImageUrl ? (
           <img
@@ -82,7 +106,10 @@ function ProductCard({ product, badgeLabel }) {
       <div className="product-card-info">
         <div>
           <h3>
-            <Link to={`/product/${product.slug}`}>
+            <Link
+              to={`/product/${product.slug}`}
+              onClick={trackProductSelection}
+            >
               {product.name}
             </Link>
           </h3>
@@ -95,6 +122,7 @@ function ProductCard({ product, badgeLabel }) {
         <Link
           to={`/product/${product.slug}`}
           className="product-variation-toggle"
+          onClick={trackProductSelection}
         >
           Explore options <span aria-hidden="true">→</span>
         </Link>
