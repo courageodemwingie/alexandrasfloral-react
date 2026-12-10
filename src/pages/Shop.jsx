@@ -1,73 +1,69 @@
-
-import { useEffect, useMemo, useState } from 'react'
-import { Link } from 'react-router-dom'
-import {
-  getPublicCategories,
-  getPublicProducts,
-} from '../services/api.js'
-import ProductCard from '../components/shop/ProductCard.jsx'
-import '../styles/shop.css'
+import { useEffect, useMemo, useState } from "react";
+import { Link } from "react-router-dom";
+import { getPublicCategories, getPublicProducts } from "../services/api.js";
+import ProductCard from "../components/shop/ProductCard.jsx";
+import "../styles/shop.css";
 
 function Shop() {
-  const [search, setSearch] = useState('')
-  const [categories, setCategories] = useState([])
-  const [products, setProducts] = useState([])
-  const [isLoading, setIsLoading] = useState(true)
-  const [error, setError] = useState('')
+  const [search, setSearch] = useState("");
+  const [categories, setCategories] = useState([]);
+  const [products, setProducts] = useState([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState("");
 
   useEffect(() => {
-    let isMounted = true
+    let isMounted = true;
 
     async function loadCatalogue() {
       try {
-        setIsLoading(true)
-        setError('')
+        setIsLoading(true);
+        setError("");
 
         const [categoriesData, productsData] = await Promise.all([
           getPublicCategories(),
           getPublicProducts(),
-        ])
+        ]);
 
-        if (!isMounted) return
+        if (!isMounted) return;
 
-        setCategories(categoriesData.categories || [])
-        setProducts(productsData.products || [])
+        setCategories(categoriesData.categories || []);
+        setProducts(productsData.products || []);
       } catch (err) {
-        if (!isMounted) return
-        setError(err.message || 'Unable to load our collection.')
+        if (!isMounted) return;
+        setError(err.message || "Unable to load our collection.");
       } finally {
         if (isMounted) {
-          setIsLoading(false)
+          setIsLoading(false);
         }
       }
     }
 
-    loadCatalogue()
+    loadCatalogue();
 
     return () => {
-      isMounted = false
-    }
-  }, [])
+      isMounted = false;
+    };
+  }, []);
 
   const filteredProducts = useMemo(() => {
-    const searchTerm = search.trim().toLowerCase()
+    const searchTerm = search.trim().toLowerCase();
 
-    if (!searchTerm) return products
+    if (!searchTerm) return products;
 
     return products.filter((product) =>
-      product.name.toLowerCase().includes(searchTerm)
-    )
-  }, [products, search])
+      product.name.toLowerCase().includes(searchTerm),
+    );
+  }, [products, search]);
 
   const productRows = useMemo(() => {
-    const rows = []
+    const rows = [];
 
     for (let i = 0; i < filteredProducts.length; i += 6) {
-      rows.push(filteredProducts.slice(i, i + 6))
+      rows.push(filteredProducts.slice(i, i + 6));
     }
 
-    return rows
-  }, [filteredProducts])
+    return rows;
+  }, [filteredProducts]);
 
   return (
     <main className="shop-page">
@@ -107,11 +103,10 @@ function Shop() {
         </div>
 
         <p>
-          Flower availability may vary due to seasonality and supply.
-          If a particular bloom is unavailable, we will substitute it
-          with the closest suitable flower on a like-for-like basis,
-          keeping the arrangement as close as possible to its original
-          size, colour palette and overall look and feel.
+          Flower availability may vary. If a particular bloom is unavailable,
+          we’ll recreate your chosen arrangement using the closest available
+          flowers while keeping the original size, colour palette and overall
+          feel.
         </p>
       </aside>
 
@@ -133,10 +128,7 @@ function Shop() {
           </Link>
 
           {categories.map((category) => (
-            <Link
-              key={category.id}
-              to={`/shop/${category.slug}`}
-            >
+            <Link key={category.id} to={`/shop/${category.slug}`}>
               {category.name}
             </Link>
           ))}
@@ -152,8 +144,8 @@ function Shop() {
 
           {!isLoading && !error && (
             <span>
-              {filteredProducts.length}{' '}
-              {filteredProducts.length === 1 ? 'product' : 'products'}
+              {filteredProducts.length}{" "}
+              {filteredProducts.length === 1 ? "product" : "products"}
             </span>
           )}
         </div>
@@ -166,19 +158,14 @@ function Shop() {
           <div className="shop-empty-state">
             <h3>Unable to load our collection</h3>
             <p>{error}</p>
-            <button onClick={() => window.location.reload()}>
-              Try again
-            </button>
+            <button onClick={() => window.location.reload()}>Try again</button>
           </div>
         ) : filteredProducts.length > 0 ? (
           <div className="shop-product-rows">
             {productRows.map((row, index) => (
               <div className="shop-product-row" key={index}>
                 {row.map((product) => (
-                  <ProductCard
-                    key={product.id}
-                    product={product}
-                  />
+                  <ProductCard key={product.id} product={product} />
                 ))}
               </div>
             ))}
@@ -188,25 +175,23 @@ function Shop() {
             <span className="shop-empty-icon">✿</span>
             <h3>
               {search
-                ? 'No matching arrangements'
-                : 'Our collection is taking shape'}
+                ? "No matching arrangements"
+                : "Our collection is taking shape"}
             </h3>
             <p>
               {search
-                ? 'Try another search term.'
-                : 'Beautiful floral arrangements will appear here once our product collection is ready.'}
+                ? "Try another search term."
+                : "Beautiful floral arrangements will appear here once our product collection is ready."}
             </p>
 
             {search && (
-              <button onClick={() => setSearch('')}>
-                Clear search
-              </button>
+              <button onClick={() => setSearch("")}>Clear search</button>
             )}
           </div>
         )}
       </section>
     </main>
-  )
+  );
 }
 
-export default Shop
+export default Shop;

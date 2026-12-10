@@ -322,11 +322,11 @@
 }
 
 .shop-flower-availability-notice {
-  display: block;
   width: 100%;
+  max-width: 380px;
   box-sizing: border-box;
-  margin: 0 0 28px;
-  padding: 18px 20px;
+  margin: 0 0 20px auto;
+  padding: 12px 15px;
   background: #ead7d0;
   border: 1px solid #68152d;
   color: #514440;
@@ -335,39 +335,35 @@
 .shop-flower-notice-heading {
   display: flex;
   align-items: center;
-  gap: 9px;
-  margin-bottom: 8px;
+  gap: 7px;
+  margin-bottom: 5px;
   color: #68152d;
 }
 
 .shop-flower-notice-icon {
   display: block;
-  flex: 0 0 20px;
-  width: 20px;
-  height: 20px;
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
 }
 
 .shop-flower-notice-heading strong {
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 700;
-  letter-spacing: 1.3px;
+  letter-spacing: 1px;
 }
 
 .shop-flower-availability-notice p {
   margin: 0;
   color: #514440;
-  font-size: 13px;
-  line-height: 1.7;
+  font-size: 11px;
+  line-height: 1.6;
 }
 
 @media (max-width: 600px) {
   .shop-flower-availability-notice {
-    margin-bottom: 22px;
-    padding: 15px 16px;
-  }
-
-  .shop-flower-availability-notice p {
-    font-size: 12px;
-    line-height: 1.7;
+    max-width: 100%;
+    margin-bottom: 18px;
+    padding: 12px 14px;
   }
 }
