@@ -349,7 +349,25 @@ function ProductDetails() {
               target="_blank"
               rel="noopener noreferrer"
             >
-              <span aria-hidden="true">↗</span>
+              
+<svg
+  aria-hidden="true"
+  className="product-details-whatsapp-arrow"
+  viewBox="0 0 20 20"
+  width="17"
+  height="17"
+  fill="none"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <path
+    d="M5 15L15 5M6 5H15V14"
+    stroke="currentColor"
+    strokeWidth="1.8"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  />
+</svg>
+
               Order on WhatsApp
             </a>
           </div>

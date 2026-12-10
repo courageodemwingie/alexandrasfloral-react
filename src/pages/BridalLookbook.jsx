@@ -35,24 +35,46 @@ const bouquets = [
 
 const brides = [
   {
-    name: "Brides of Alexandra",
+    name: 'Brides of Alexandra',
     image: bride1,
     position: 'center 35%',
     alt: 'Bride holding her wedding bouquet in an elegant lace gown',
   },
   {
-    name: "Brides of Alexandra",
+    name: 'Brides of Alexandra',
     image: bride2,
     position: 'center 30%',
     alt: 'Bride holding a pink floral bouquet in her wedding dress',
   },
   {
-    name: "Brides of Alexandra",
+    name: 'Brides of Alexandra',
     image: bride3,
     position: 'center 35%',
     alt: 'Bride holding a colourful wedding bouquet',
   },
 ]
+
+function ArrowIcon() {
+  return (
+    <svg
+      className="bridal-arrow-icon"
+      aria-hidden="true"
+      viewBox="0 0 20 20"
+      width="17"
+      height="17"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        d="M5 15L15 5M6 5H15V14"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  )
+}
 
 function BridalLookbook() {
   const [selectedImage, setSelectedImage] = useState(null)
@@ -83,7 +105,8 @@ function BridalLookbook() {
             rel="noopener noreferrer"
             className="bridal-primary-button"
           >
-            Let's Talk About Your Wedding <span>↗</span>
+            Let's Talk About Your Wedding
+            <ArrowIcon />
           </a>
         </div>
 
@@ -175,7 +198,8 @@ function BridalLookbook() {
           rel="noopener noreferrer"
           className="bridal-enquiry-button"
         >
-          Enquire on WhatsApp <span>↗</span>
+          Enquire on WhatsApp
+          <ArrowIcon />
         </a>
       </section>
 
