@@ -87,10 +87,6 @@ function Footer() {
         </div>
 
         <div className="footer-column footer-contact">
-          <h3>GET IN TOUCH</h3>
-          <a href="mailto:info@alexandrasfloral.com">
-            info@alexandrasfloral.com
-          </a>
 
           <div className="footer-locations">
             <span>OUR LOCATIONS</span>
