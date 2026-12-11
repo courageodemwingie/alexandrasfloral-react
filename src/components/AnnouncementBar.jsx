@@ -1,6 +1,17 @@
-
 import announcements from '../data/announcements.js'
 import './AnnouncementBar.css'
+
+function renderAnnouncementMessage(message) {
+  return String(message).split(/(10%)/g).map((part, index) =>
+    part === '10%' ? (
+      <span className="announcement-highlight" key={index}>
+        {part}
+      </span>
+    ) : (
+      part
+    )
+  )
+}
 
 function AnnouncementBar() {
   if (announcements.length === 0) {
@@ -9,7 +20,6 @@ function AnnouncementBar() {
 
   const hasMultipleAnnouncements = announcements.length > 1
 
-  // Duplicate the announcements to create a seamless loop.
   const tickerAnnouncements = [
     ...announcements,
     ...announcements,
@@ -44,7 +54,7 @@ function AnnouncementBar() {
               )}
 
               <span className="announcement-message">
-                {announcement.message}
+                {renderAnnouncementMessage(announcement.message)}
               </span>
             </div>
           ))}
