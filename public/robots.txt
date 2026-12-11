@@ -1,0 +1,9 @@
+
+User-agent: *
+Allow: /
+
+Disallow: /admin
+Disallow: /cart
+Disallow: /checkout
+
+Sitemap: https://alexandrasfloral.com/sitemap.xml
