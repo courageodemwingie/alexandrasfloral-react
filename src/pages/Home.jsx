@@ -378,7 +378,7 @@ function Home() {
       <section className="home-favourites" aria-label="Top picks">
         {isLoading ? (
           <p className="home-favourites-empty">
-            Loading trending products...
+            Loading popular products...
           </p>
         ) : favouriteProducts.length > 0 ? (
           <div className="home-favourites-grid">
@@ -386,14 +386,14 @@ function Home() {
               <div className="home-favourite-item" key={product.id}>
                 <ProductCard
   product={product}
-  badgeLabel="TRENDING"
+  badgeLabel="Popular"
 />
               </div>
             ))}
           </div>
         ) : (
           <p className="home-favourites-empty">
-            Trending picks will be here soon.
+            Popular picks will be here soon.
           </p>
         )}
       </section>

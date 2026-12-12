@@ -84,6 +84,7 @@ const PRODUCTION_ORIGINS = new Set([
   "https://alexandrasfloral.com",
   "https://www.alexandrasfloral.com",
   "https://alexandrasfloral-react.vercel.app",
+  "https://alexandrasfloral-web.courage02911.workers.dev",
 ]);
 
 const LOCAL_ORIGINS = new Set([
