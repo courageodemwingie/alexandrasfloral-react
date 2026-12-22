@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import {
   createAdminProduct,
   getAdminProduct,
@@ -140,7 +140,13 @@ function ImageUploadField({ label, imageKey, onUploaded, onRemove }) {
 
 export default function AdminProductForm() {
   const navigate = useNavigate();
+  const location = useLocation();
   const { productId } = useParams();
+  const returnTo = location.state?.returnTo || "/admin/products";
+  const listState = location.state?.listState || null;
+  const returnNavigationState = listState
+    ? { restoreListState: listState }
+    : null;
   const isEditing = Boolean(productId);
 
   const [form, setForm] = useState(initialForm);
@@ -383,7 +389,7 @@ export default function AdminProductForm() {
         );
       }
 
-      navigate("/admin/products");
+      navigate(returnTo, { state: returnNavigationState });
     } catch (err) {
       setError(err.message || "Unable to save this product.");
     } finally {
@@ -408,7 +414,11 @@ export default function AdminProductForm() {
           </p>
         </div>
 
-        <Link to="/admin/products" className="admin-secondary-button">
+        <Link
+          to={returnTo}
+          state={returnNavigationState}
+          className="admin-secondary-button"
+        >
           Back to products
         </Link>
       </div>
@@ -792,7 +802,11 @@ export default function AdminProductForm() {
         </section>
 
         <div className="admin-form-actions">
-          <Link to="/admin/products" className="admin-secondary-button">
+          <Link
+            to={returnTo}
+            state={returnNavigationState}
+            className="admin-secondary-button"
+          >
             Cancel
           </Link>
 

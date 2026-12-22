@@ -1,9 +1,11 @@
+
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import {
   getAdminProducts,
   getProductImageUrl,
   updateAdminProduct,
+  deleteAdminProduct,
 } from "../../services/api";
 
 import "./AdminProducts.css";
@@ -44,6 +46,7 @@ export default function AdminProducts() {
   const [offset, setOffset] = useState(0);
   const [refreshKey, setRefreshKey] = useState(0);
   const [updatingProductId, setUpdatingProductId] = useState(null);
+  const [deletingProductId, setDeletingProductId] = useState(null);
 
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -109,6 +112,7 @@ export default function AdminProducts() {
   function handleRefresh() {
     setRefreshKey((current) => current + 1);
   }
+
   async function handlePublicationToggle(product) {
     const currentStatus =
       product.publication_status || product.publicationStatus || "draft";
@@ -133,6 +137,32 @@ export default function AdminProducts() {
       setUpdatingProductId(null);
     }
   }
+
+  async function handleDeleteProduct(product) {
+    const confirmed = window.confirm(
+      `Delete "${product.name}" permanently? This cannot be undone.`
+    );
+
+    if (!confirmed) return;
+
+    setDeletingProductId(product.id);
+    setError("");
+
+    try {
+      await deleteAdminProduct(product.id);
+
+      if (products.length === 1 && offset > 0) {
+        setOffset((current) => Math.max(0, current - PAGE_SIZE));
+      } else {
+        setRefreshKey((current) => current + 1);
+      }
+    } catch (err) {
+      setError(err.message || "Unable to delete this product.");
+    } finally {
+      setDeletingProductId(null);
+    }
+  }
+
   function formatPrice(value) {
     if (value == null || value === "") return "Not set";
 
@@ -201,6 +231,7 @@ export default function AdminProducts() {
             </option>
           ))}
         </select>
+
         <select
           value={categoryId}
           onChange={(event) => {
@@ -341,6 +372,20 @@ export default function AdminProducts() {
                             : productStatus === "published"
                               ? "Unpublish"
                               : "Publish"}
+                        </button>
+
+                        <button
+                          type="button"
+                          className="admin-product-unpublish-button"
+                          onClick={() => handleDeleteProduct(product)}
+                          disabled={
+                            deletingProductId === product.id ||
+                            updatingProductId === product.id
+                          }
+                        >
+                          {deletingProductId === product.id
+                            ? "Deleting..."
+                            : "Delete"}
                         </button>
                       </div>
                     </td>

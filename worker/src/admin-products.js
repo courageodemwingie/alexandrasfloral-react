@@ -349,17 +349,15 @@ function validateProductBody(body, existing = null) {
           throw new ValidationError('Invalid product variations.');
         }
 
-        
-return body.variations.map((variation, index) =>
-  validateVariation(
-    {
-      ...variation,
-      price: hasVariablePricing ? variation.price : basePrice,
-    },
-    index,
-  ),
-);
-
+        return body.variations.map((variation, index) =>
+          validateVariation(
+            {
+              ...variation,
+              price: hasVariablePricing ? variation.price : basePrice,
+            },
+            index,
+          ),
+        );
       })()
     : undefined;
 
@@ -1054,6 +1052,74 @@ export async function updateAdminProduct(client, productId, body) {
     await client.query('ROLLBACK').catch((rollbackError) => {
       console.error('Product update rollback failed:', rollbackError);
     });
+
+    throw error;
+  }
+}
+
+export async function deleteAdminProduct(client, productId) {
+  validateId(productId, 'product ID');
+
+  await client.query('BEGIN');
+
+  try {
+    const existingResult = await client.query(
+      `SELECT id
+       FROM products
+       WHERE id = $1
+       FOR UPDATE`,
+      [productId]
+    );
+
+    if (existingResult.rows.length === 0) {
+      await client.query('ROLLBACK');
+      return null;
+    }
+
+    // Delete product-owned database records. Keep R2 images untouched:
+    // image keys may be shared or reused by other products.
+    await client.query(
+      `DELETE FROM product_option_values
+       WHERE option_id IN (
+         SELECT id FROM product_options WHERE product_id = $1
+       )`,
+      [productId]
+    );
+
+    await client.query(
+      `DELETE FROM product_options WHERE product_id = $1`,
+      [productId]
+    );
+
+    await client.query(
+      `DELETE FROM product_variations WHERE product_id = $1`,
+      [productId]
+    );
+
+    // Foreign-key references from historical records will block deletion
+    // and roll back the transaction rather than erase order history.
+    await client.query(
+      `DELETE FROM products WHERE id = $1`,
+      [productId]
+    );
+
+    await client.query('COMMIT');
+
+    return {
+      success: true,
+      message: 'Product deleted successfully.',
+      productId,
+    };
+  } catch (error) {
+    await client.query('ROLLBACK').catch((rollbackError) => {
+      console.error('Product deletion rollback failed:', rollbackError);
+    });
+
+    if (error?.code === '23503') {
+      throw new ValidationError(
+        'This product is linked to existing records and cannot be deleted. Unpublish or archive it instead.'
+      );
+    }
 
     throw error;
   }

@@ -6,12 +6,12 @@ const announcements = [
     image: "/images/Announcements/alexandras_floral_christmas_tree.webp",
     imageAlt: "Christmas tree",
   },
-  {
-    id: 2,
-    message: "A little Christmas treat! Enjoy 10% off your flower orders until 20 Dec.",
-    image: "/images/Announcements/alexandras_floral_santa_hat.webp",
-    imageAlt: "Christmas Santa hat",
-  },
+ {
+  id: 2,
+  message: "Need flowers in a hurry? We offer same-day delivery! Place your order today and let us make someone's day special.",
+  image: "/images/Announcements/alexandras_floral_santa_hat.webp",
+  imageAlt: "Same-day flower delivery",
+},
 ]
 
 export default announcements

@@ -1,8 +1,35 @@
+
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { getPublicCategories, getPublicProducts } from "../services/api.js";
 import ProductCard from "../components/shop/ProductCard.jsx";
 import "../styles/shop.css";
+
+function getStartingPrice(product) {
+  const basePrice = Number(product.base_price);
+
+  if (
+    product.base_price !== null &&
+    product.base_price !== undefined &&
+    product.base_price !== "" &&
+    Number.isFinite(basePrice) &&
+    basePrice > 0
+  ) {
+    return basePrice;
+  }
+
+  if (product.has_variable_pricing === true) {
+    const variationPrices = (product.variations || [])
+      .map((variation) => Number(variation.price))
+      .filter((price) => Number.isFinite(price) && price > 0);
+
+    if (variationPrices.length > 0) {
+      return Math.min(...variationPrices);
+    }
+  }
+
+  return Infinity;
+}
 
 function Shop() {
   const [search, setSearch] = useState("");
@@ -48,11 +75,18 @@ function Shop() {
   const filteredProducts = useMemo(() => {
     const searchTerm = search.trim().toLowerCase();
 
-    if (!searchTerm) return products;
+    return products
+      .map((product, index) => ({ product, index }))
+      .filter(({ product }) =>
+        (product.name || "").toLowerCase().includes(searchTerm),
+      )
+      .sort((a, b) => {
+        const priceDifference =
+          getStartingPrice(a.product) - getStartingPrice(b.product);
 
-    return products.filter((product) =>
-      product.name.toLowerCase().includes(searchTerm),
-    );
+        return priceDifference || a.index - b.index;
+      })
+      .map(({ product }) => product);
   }, [products, search]);
 
   const productRows = useMemo(() => {
@@ -158,7 +192,9 @@ function Shop() {
           <div className="shop-empty-state">
             <h3>Unable to load our collection</h3>
             <p>{error}</p>
-            <button onClick={() => window.location.reload()}>Try again</button>
+            <button onClick={() => window.location.reload()}>
+              Try again
+            </button>
           </div>
         ) : filteredProducts.length > 0 ? (
           <div className="shop-product-rows">

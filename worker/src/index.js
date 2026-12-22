@@ -34,6 +34,7 @@ import {
   getAdminProduct,
   createAdminProduct,
   updateAdminProduct,
+  deleteAdminProduct,
 } from "./admin-products.js";
 import { uploadAdminImage } from "./admin-uploads.js";
 import {
@@ -1643,6 +1644,44 @@ export default {
           return {
             status: 200,
             data: updated,
+          };
+        });
+
+        return jsonResponse(result.data, result.status, origin);
+      }
+
+      // Delete an admin product.
+      if (adminProductMatch && request.method === "DELETE") {
+        const productId = decodeURIComponent(adminProductMatch[1]);
+
+        const result = await withDatabase(env, async (client) => {
+          const admin = await requireAdmin(client, request);
+
+          if (!admin) {
+            return {
+              status: 401,
+              data: {
+                success: false,
+                message: "Not authenticated.",
+              },
+            };
+          }
+
+          const deleted = await deleteAdminProduct(client, productId);
+
+          if (!deleted) {
+            return {
+              status: 404,
+              data: {
+                success: false,
+                message: "Product not found.",
+              },
+            };
+          }
+
+          return {
+            status: 200,
+            data: deleted,
           };
         });
 

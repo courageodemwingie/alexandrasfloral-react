@@ -208,7 +208,7 @@ function ProductDetails() {
       `Quantity: ${quantity}`,
       `Displayed price: ${formatPrice(selectedPrice * quantity)}`,
       "",
-      "Please let me know about availability and delivery.",
+      "Please let me know about delivery.",
       "",
       productUrl,
     ].join("\n");

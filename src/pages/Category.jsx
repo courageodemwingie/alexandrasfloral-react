@@ -8,6 +8,32 @@ import {
 import ProductCard from '../components/shop/ProductCard.jsx'
 import '../styles/shop.css'
 
+function getStartingPrice(product) {
+  const basePrice = Number(product.base_price)
+
+  if (
+    product.base_price !== null &&
+    product.base_price !== undefined &&
+    product.base_price !== '' &&
+    Number.isFinite(basePrice) &&
+    basePrice > 0
+  ) {
+    return basePrice
+  }
+
+  if (product.has_variable_pricing === true) {
+    const variationPrices = (product.variations || [])
+      .map((variation) => Number(variation.price))
+      .filter((price) => Number.isFinite(price) && price > 0)
+
+    if (variationPrices.length > 0) {
+      return Math.min(...variationPrices)
+    }
+  }
+
+  return Infinity
+}
+
 function Category() {
   const { categorySlug } = useParams()
 
@@ -54,15 +80,33 @@ function Category() {
     }
   }, [categorySlug])
 
+  // Sort products from lowest to highest starting price.
+  const sortedCategoryProducts = useMemo(() => {
+    return categoryProducts
+      .map((product, index) => ({
+        product,
+        index,
+        price: getStartingPrice(product),
+      }))
+      .sort((a, b) => {
+        if (a.price !== b.price) {
+          return a.price - b.price
+        }
+
+        return a.index - b.index
+      })
+      .map((item) => item.product)
+  }, [categoryProducts])
+
   const productRows = useMemo(() => {
     const rows = []
 
-    for (let i = 0; i < categoryProducts.length; i += 6) {
-      rows.push(categoryProducts.slice(i, i + 6))
+    for (let i = 0; i < sortedCategoryProducts.length; i += 6) {
+      rows.push(sortedCategoryProducts.slice(i, i + 6))
     }
 
     return rows
-  }, [categoryProducts])
+  }, [sortedCategoryProducts])
 
   if (isLoading) {
     return (
@@ -115,12 +159,12 @@ function Category() {
       <section className="shop-products">
         <div className="shop-section-heading">
           <span>
-            {categoryProducts.length}{' '}
-            {categoryProducts.length === 1 ? 'product' : 'products'}
+            {sortedCategoryProducts.length}{' '}
+            {sortedCategoryProducts.length === 1 ? 'product' : 'products'}
           </span>
         </div>
 
-        {categoryProducts.length > 0 ? (
+        {sortedCategoryProducts.length > 0 ? (
           <div className="shop-product-rows">
             {productRows.map((row, index) => (
               <div className="shop-product-row" key={index}>

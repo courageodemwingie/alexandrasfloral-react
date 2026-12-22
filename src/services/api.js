@@ -6,7 +6,6 @@ const API_BASE_URL = import.meta.env.DEV
 const IMAGE_BASE_URL =
   import.meta.env.VITE_IMAGE_BASE_URL ?? API_BASE_URL
 
-
 async function request(endpoint, options = {}) {
   const response = await fetch(`${API_BASE_URL}${endpoint}`, {
     ...options,
@@ -70,6 +69,11 @@ export const updateAdminProduct = (id, product) =>
   request(`/api/admin/products/${encodeURIComponent(id)}`, {
     method: 'PATCH',
     body: JSON.stringify(product),
+  })
+
+export const deleteAdminProduct = (id) =>
+  request(`/api/admin/products/${encodeURIComponent(id)}`, {
+    method: 'DELETE',
   })
 
 // Public product enquiries
